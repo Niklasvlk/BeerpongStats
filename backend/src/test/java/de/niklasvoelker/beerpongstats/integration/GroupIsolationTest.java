@@ -1,23 +1,14 @@
 package de.niklasvoelker.beerpongstats.integration;
 
 import com.jayway.jsonpath.JsonPath;
-import de.niklasvoelker.beerpongstats.account.repository.AppUserRepository;
 import de.niklasvoelker.beerpongstats.group.model.Player;
 import de.niklasvoelker.beerpongstats.group.model.Role;
-import de.niklasvoelker.beerpongstats.group.repository.GroupRepository;
-import de.niklasvoelker.beerpongstats.group.repository.PlayerRepository;
-import de.niklasvoelker.beerpongstats.match.repository.MatchRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.data.domain.Sort;
 import org.springframework.http.MediaType;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockHttpSession;
-import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
-import org.springframework.test.web.servlet.ResultActions;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -28,7 +19,6 @@ import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.hasSize;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
