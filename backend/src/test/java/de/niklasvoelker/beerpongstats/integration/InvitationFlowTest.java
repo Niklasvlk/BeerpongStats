@@ -1,7 +1,7 @@
 package de.niklasvoelker.beerpongstats.integration;
 
-import de.niklasvoelker.beerpongstats.model.Player;
-import de.niklasvoelker.beerpongstats.model.Role;
+import de.niklasvoelker.beerpongstats.group.Player;
+import de.niklasvoelker.beerpongstats.group.Role;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.Sort;
