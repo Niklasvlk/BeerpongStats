@@ -1,7 +1,7 @@
 package de.niklasvoelker.beerpongstats.integration;
 
 import com.jayway.jsonpath.JsonPath;
-import de.niklasvoelker.beerpongstats.account.UserService;
+import de.niklasvoelker.beerpongstats.account.service.UserService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

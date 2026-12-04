@@ -6,11 +6,14 @@ import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.lang.ArchRule;
 
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 import static com.tngtech.archunit.library.Architectures.layeredArchitecture;
 
 /**
  * Hält die Richtung zwischen den Kontexten fest: invitation/match -> group -> account -> platform. Damit können auch
  * keine Zyklen zwischen ihnen entstehen. Das Root-Paket (Anwendung und ApiExceptionHandler) darf alle kennen.
+ * <p>
+ * Innerhalb der Kontexte gilt api -> service -> repository -> model. Schichten überspringen ist erlaubt.
  */
 @AnalyzeClasses(packagesOf = BeerpongStatsApplication.class, importOptions = ImportOption.DoNotIncludeTests.class)
 class ArchitectureTest {
@@ -36,4 +39,20 @@ class ArchitectureTest {
     static final ArchRule everyClassBelongsToAKnownPackage = classes()
             .should().resideInAnyPackage(ROOT, ROOT + ".account..", ROOT + ".group..", ROOT + ".invitation..",
                     ROOT + ".match..", ROOT + ".platform..");
+
+    @ArchTest
+    static final ArchRule onlyTheApiLayerKnowsTheApi = noClasses()
+            .that().resideInAnyPackage(ROOT + ".*.service..", ROOT + ".*.repository..", ROOT + ".*.model..",
+                    ROOT + ".*.exception..", ROOT + ".*.security..")
+            .should().dependOnClassesThat().resideInAPackage(ROOT + ".*.api..");
+
+    @ArchTest
+    static final ArchRule dataAndExceptionsDoNotKnowServices = noClasses()
+            .that().resideInAnyPackage(ROOT + ".*.repository..", ROOT + ".*.model..", ROOT + ".*.exception..")
+            .should().dependOnClassesThat().resideInAPackage(ROOT + ".*.service..");
+
+    @ArchTest
+    static final ArchRule modelAndExceptionsDoNotKnowRepositories = noClasses()
+            .that().resideInAnyPackage(ROOT + ".*.model..", ROOT + ".*.exception..")
+            .should().dependOnClassesThat().resideInAPackage(ROOT + ".*.repository..");
 }

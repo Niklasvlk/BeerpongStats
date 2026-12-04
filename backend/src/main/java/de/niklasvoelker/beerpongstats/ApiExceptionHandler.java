@@ -1,15 +1,15 @@
 package de.niklasvoelker.beerpongstats;
 
-import de.niklasvoelker.beerpongstats.account.InvalidUserDataException;
-import de.niklasvoelker.beerpongstats.account.UnknownUserException;
-import de.niklasvoelker.beerpongstats.account.UserAlreadyExistsException;
-import de.niklasvoelker.beerpongstats.group.GroupConflictException;
-import de.niklasvoelker.beerpongstats.group.GroupNotFoundException;
-import de.niklasvoelker.beerpongstats.group.NotGroupAdminException;
-import de.niklasvoelker.beerpongstats.group.PlayerNotFoundByIDException;
-import de.niklasvoelker.beerpongstats.invitation.InvitationInvalidException;
-import de.niklasvoelker.beerpongstats.match.DuplicateMatchException;
-import de.niklasvoelker.beerpongstats.match.PlayerNotFoundByNameException;
+import de.niklasvoelker.beerpongstats.account.exception.InvalidUserDataException;
+import de.niklasvoelker.beerpongstats.account.exception.UnknownUserException;
+import de.niklasvoelker.beerpongstats.account.exception.UserAlreadyExistsException;
+import de.niklasvoelker.beerpongstats.group.exception.GroupConflictException;
+import de.niklasvoelker.beerpongstats.group.exception.GroupNotFoundException;
+import de.niklasvoelker.beerpongstats.group.exception.NotGroupAdminException;
+import de.niklasvoelker.beerpongstats.group.exception.PlayerNotFoundByIDException;
+import de.niklasvoelker.beerpongstats.invitation.exception.InvitationInvalidException;
+import de.niklasvoelker.beerpongstats.match.exception.DuplicateMatchException;
+import de.niklasvoelker.beerpongstats.match.exception.PlayerNotFoundByNameException;
 import de.niklasvoelker.beerpongstats.platform.TooManyRequestsException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

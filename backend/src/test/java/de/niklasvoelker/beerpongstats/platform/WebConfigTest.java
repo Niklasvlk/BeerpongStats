@@ -1,7 +1,7 @@
 package de.niklasvoelker.beerpongstats.platform;
 
 import de.niklasvoelker.beerpongstats.ApiExceptionHandler;
-import de.niklasvoelker.beerpongstats.group.GroupAccess;
+import de.niklasvoelker.beerpongstats.group.service.GroupAccess;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
