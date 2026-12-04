@@ -1,13 +1,13 @@
 package de.niklasvoelker.beerpongstats.integration;
 
 import com.jayway.jsonpath.JsonPath;
-import de.niklasvoelker.beerpongstats.model.Player;
-import de.niklasvoelker.beerpongstats.model.Role;
-import de.niklasvoelker.beerpongstats.repository.AppUserRepository;
-import de.niklasvoelker.beerpongstats.repository.GroupRepository;
-import de.niklasvoelker.beerpongstats.repository.InvitationRepository;
-import de.niklasvoelker.beerpongstats.repository.MatchRepository;
-import de.niklasvoelker.beerpongstats.repository.PlayerRepository;
+import de.niklasvoelker.beerpongstats.account.repository.AppUserRepository;
+import de.niklasvoelker.beerpongstats.group.model.Player;
+import de.niklasvoelker.beerpongstats.group.model.Role;
+import de.niklasvoelker.beerpongstats.group.repository.GroupRepository;
+import de.niklasvoelker.beerpongstats.group.repository.PlayerRepository;
+import de.niklasvoelker.beerpongstats.invitation.repository.InvitationRepository;
+import de.niklasvoelker.beerpongstats.match.repository.MatchRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
