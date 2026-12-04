@@ -3,6 +3,7 @@ package de.niklasvoelker.beerpongstats.invitation;
 import de.niklasvoelker.beerpongstats.account.AppUser;
 import de.niklasvoelker.beerpongstats.account.AppUserRepository;
 import de.niklasvoelker.beerpongstats.account.UnknownUserException;
+import de.niklasvoelker.beerpongstats.group.GroupDeletionRequested;
 import de.niklasvoelker.beerpongstats.group.GroupAccess;
 import de.niklasvoelker.beerpongstats.group.GroupConflictException;
 import de.niklasvoelker.beerpongstats.group.GroupLimits;
@@ -14,8 +15,10 @@ import de.niklasvoelker.beerpongstats.group.Player;
 import de.niklasvoelker.beerpongstats.group.PlayerRepository;
 import de.niklasvoelker.beerpongstats.group.PongGroup;
 import de.niklasvoelker.beerpongstats.group.Role;
+import org.springframework.context.event.EventListener;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.nio.charset.StandardCharsets;
@@ -155,6 +158,13 @@ public class InvitationService {
         }
 
         return new GroupMembership(group, player, playerRepository.countByGroupIdAndUserIsNotNull(groupId));
+    }
+
+    // Läuft in der Transaktion, die die Gruppe löscht
+    @EventListener
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void onGroupDeletion(GroupDeletionRequested event) {
+        invitationRepository.deleteAllOfGroup(event.groupId());
     }
 
     private Invitation findUsable(String token) {

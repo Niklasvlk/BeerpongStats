@@ -1,7 +1,6 @@
 package de.niklasvoelker.beerpongstats.account;
 
 import de.niklasvoelker.beerpongstats.group.GroupConflictException;
-import de.niklasvoelker.beerpongstats.group.GroupService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -10,6 +9,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -27,7 +27,7 @@ class UserServiceTest {
     private AppUserRepository repository;
 
     @Mock
-    private GroupService groupService;
+    private ApplicationEventPublisher events;
 
     @Spy
     private PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
@@ -192,17 +192,17 @@ class UserServiceTest {
     }
 
     @Test
-    void deleteUser_shouldReleaseTheMembershipsBeforeDeletingTheAccount() {
+    void deleteUser_shouldAnnounceTheDeletionBeforeDeletingTheAccount() {
         userService.deleteUser(1L);
 
-        InOrder order = inOrder(groupService, repository);
-        order.verify(groupService).releaseMemberships(1L);
+        InOrder order = inOrder(events, repository);
+        order.verify(events).publishEvent(new AccountDeletionRequested(1L));
         order.verify(repository).deleteById(1L);
     }
 
     @Test
-    void deleteUser_shouldKeepTheAccountWhenAMembershipCannotBeReleased() {
-        doThrow(new GroupConflictException("letzter Admin")).when(groupService).releaseMemberships(1L);
+    void deleteUser_shouldKeepTheAccountWhenAListenerRefuses() {
+        doThrow(new GroupConflictException("letzter Admin")).when(events).publishEvent(new AccountDeletionRequested(1L));
 
         assertThrows(GroupConflictException.class, () -> userService.deleteUser(1L));
 

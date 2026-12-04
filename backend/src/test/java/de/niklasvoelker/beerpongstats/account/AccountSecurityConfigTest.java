@@ -1,8 +1,5 @@
-package de.niklasvoelker.beerpongstats.platform;
+package de.niklasvoelker.beerpongstats.account;
 
-import de.niklasvoelker.beerpongstats.account.AppUser;
-import de.niklasvoelker.beerpongstats.account.AppUserDetails;
-import de.niklasvoelker.beerpongstats.account.AppUserRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -16,10 +13,10 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-class SecurityConfigTest {
+class AccountSecurityConfigTest {
 
     private final AppUserRepository repository = mock(AppUserRepository.class);
-    private final UserDetailsService service = new SecurityConfig().userDetailsService(repository);
+    private final UserDetailsService service = new AccountSecurityConfig().userDetailsService(repository);
 
     @Test
     void userDetailsCarryTheIdAndTheStoredSpelling() {

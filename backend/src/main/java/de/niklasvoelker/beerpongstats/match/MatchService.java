@@ -1,9 +1,12 @@
 package de.niklasvoelker.beerpongstats.match;
 
+import de.niklasvoelker.beerpongstats.group.GroupDeletionRequested;
 import de.niklasvoelker.beerpongstats.group.GroupRepository;
 import de.niklasvoelker.beerpongstats.group.Player;
 import de.niklasvoelker.beerpongstats.group.PlayerRepository;
+import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
@@ -95,6 +98,13 @@ public class MatchService {
 
     public Optional<Match> getMatchById(Long groupId, Long id) {
         return matchRepository.findByIdAndGroupId(id, groupId);
+    }
+
+    // Läuft in der Transaktion, die die Gruppe löscht
+    @EventListener
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void onGroupDeletion(GroupDeletionRequested event) {
+        matchRepository.deleteAllOfGroup(event.groupId());
     }
 
     // Hilfsmethode

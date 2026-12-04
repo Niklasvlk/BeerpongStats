@@ -4,8 +4,6 @@ import de.niklasvoelker.beerpongstats.account.AppUser;
 import de.niklasvoelker.beerpongstats.account.AppUserRepository;
 import de.niklasvoelker.beerpongstats.account.UnknownUserException;
 import de.niklasvoelker.beerpongstats.group.GroupService.GroupMembership;
-import de.niklasvoelker.beerpongstats.invitation.InvitationRepository;
-import de.niklasvoelker.beerpongstats.match.MatchRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -14,6 +12,7 @@ import org.mockito.InOrder;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Sort;
 
 import java.util.List;
@@ -36,10 +35,7 @@ class GroupServiceTest {
     private AppUserRepository userRepository;
 
     @Mock
-    private MatchRepository matchRepository;
-
-    @Mock
-    private InvitationRepository invitationRepository;
+    private ApplicationEventPublisher events;
 
     @Mock
     private GroupAccess groupAccess;
@@ -55,8 +51,7 @@ class GroupServiceTest {
     }
 
     private GroupService serviceWith(GroupLimits limits) {
-        return new GroupService(groupRepository, playerRepository, userRepository, matchRepository,
-                invitationRepository, groupAccess, limits);
+        return new GroupService(groupRepository, playerRepository, userRepository, groupAccess, limits, events);
     }
 
     private void stubSaves() {
@@ -322,9 +317,8 @@ class GroupServiceTest {
 
         groupService.leaveGroup(10L, 1L);
 
-        InOrder order = inOrder(matchRepository, invitationRepository, playerRepository, groupRepository);
-        order.verify(matchRepository).deleteAllOfGroup(10L);
-        order.verify(invitationRepository).deleteAllOfGroup(10L);
+        InOrder order = inOrder(events, playerRepository, groupRepository);
+        order.verify(events).publishEvent(new GroupDeletionRequested(10L));
         order.verify(playerRepository).deleteAllOfGroup(10L);
         order.verify(groupRepository).deleteGroup(10L);
     }
@@ -503,9 +497,8 @@ class GroupServiceTest {
 
         groupService.deleteGroup(10L, 1L);
 
-        InOrder order = inOrder(matchRepository, invitationRepository, playerRepository, groupRepository);
-        order.verify(matchRepository).deleteAllOfGroup(10L);
-        order.verify(invitationRepository).deleteAllOfGroup(10L);
+        InOrder order = inOrder(events, playerRepository, groupRepository);
+        order.verify(events).publishEvent(new GroupDeletionRequested(10L));
         order.verify(playerRepository).deleteAllOfGroup(10L);
         order.verify(groupRepository).deleteGroup(10L);
     }
@@ -516,7 +509,7 @@ class GroupServiceTest {
 
         assertThrows(NotGroupAdminException.class, () -> groupService.deleteGroup(10L, 1L));
 
-        verifyNoInteractions(matchRepository, invitationRepository, groupRepository);
+        verifyNoInteractions(events, groupRepository);
         verify(playerRepository, never()).deleteAllOfGroup(any());
     }
 

@@ -1,6 +1,7 @@
 package de.niklasvoelker.beerpongstats;
 
 import de.niklasvoelker.beerpongstats.account.AppUser;
+import de.niklasvoelker.beerpongstats.account.AccountSecurityConfig;
 import de.niklasvoelker.beerpongstats.account.AppUserDetails;
 import de.niklasvoelker.beerpongstats.account.AppUserRepository;
 import de.niklasvoelker.beerpongstats.group.GroupAccess;
@@ -50,7 +51,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @WebMvcTest(controllers = {MemberApiController.class, GroupInvitationApiController.class,
         InvitationApiController.class, GroupApiController.class}, properties = "beerpong.rate-limit.enabled=false")
-@Import(SecurityConfig.class)
+@Import({SecurityConfig.class, AccountSecurityConfig.class})
 class GroupManagementApiControllerTest {
 
     @Autowired

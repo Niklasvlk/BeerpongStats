@@ -1,7 +1,5 @@
 package de.niklasvoelker.beerpongstats.platform;
 
-import de.niklasvoelker.beerpongstats.account.AppUserDetails;
-import de.niklasvoelker.beerpongstats.account.AppUserRepository;
 import de.niklasvoelker.beerpongstats.platform.ratelimit.RateLimitFilter;
 import de.niklasvoelker.beerpongstats.platform.ratelimit.RateLimitProperties;
 import de.niklasvoelker.beerpongstats.platform.ratelimit.RateLimiters;
@@ -12,9 +10,6 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -34,13 +29,6 @@ public class SecurityConfig {
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
-    }
-
-    @Bean
-    public UserDetailsService userDetailsService(AppUserRepository userRepository) {
-        return username -> userRepository.findByUsernameIgnoreCase(username)
-                .<UserDetails>map(user -> new AppUserDetails(user.getId(), user.getUsername(), user.getPassword()))
-                .orElseThrow(() -> new UsernameNotFoundException(username));
     }
 
     @Bean

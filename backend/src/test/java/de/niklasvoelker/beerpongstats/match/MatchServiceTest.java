@@ -1,5 +1,6 @@
 package de.niklasvoelker.beerpongstats.match;
 
+import de.niklasvoelker.beerpongstats.group.GroupDeletionRequested;
 import de.niklasvoelker.beerpongstats.group.GroupRepository;
 import de.niklasvoelker.beerpongstats.group.Player;
 import de.niklasvoelker.beerpongstats.group.PlayerRepository;
@@ -166,5 +167,12 @@ class MatchServiceTest {
 
         assertThrows(IllegalArgumentException.class,
                 () -> matchService.createMatch(GROUP_ID, dto));
+    }
+
+    @Test
+    void onGroupDeletion_shouldDeleteTheDataOfThatGroup() {
+        matchService.onGroupDeletion(new GroupDeletionRequested(10L));
+
+        verify(matchRepository).deleteAllOfGroup(10L);
     }
 }

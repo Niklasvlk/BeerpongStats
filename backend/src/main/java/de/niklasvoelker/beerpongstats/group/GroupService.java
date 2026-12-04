@@ -1,13 +1,15 @@
 package de.niklasvoelker.beerpongstats.group;
 
+import de.niklasvoelker.beerpongstats.account.AccountDeletionRequested;
 import de.niklasvoelker.beerpongstats.account.AppUser;
 import de.niklasvoelker.beerpongstats.account.AppUserRepository;
 import de.niklasvoelker.beerpongstats.account.UnknownUserException;
 import de.niklasvoelker.beerpongstats.account.UserService;
-import de.niklasvoelker.beerpongstats.invitation.InvitationRepository;
-import de.niklasvoelker.beerpongstats.match.MatchRepository;
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.context.event.EventListener;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
@@ -30,21 +32,19 @@ public class GroupService {
     private final GroupRepository groupRepository;
     private final PlayerRepository playerRepository;
     private final AppUserRepository userRepository;
-    private final MatchRepository matchRepository;
-    private final InvitationRepository invitationRepository;
     private final GroupAccess groupAccess;
     private final GroupLimits limits;
+    private final ApplicationEventPublisher events;
 
     public GroupService(GroupRepository groupRepository, PlayerRepository playerRepository,
-                        AppUserRepository userRepository, MatchRepository matchRepository,
-                        InvitationRepository invitationRepository, GroupAccess groupAccess, GroupLimits limits) {
+                        AppUserRepository userRepository, GroupAccess groupAccess, GroupLimits limits,
+                        ApplicationEventPublisher events) {
         this.groupRepository = groupRepository;
         this.playerRepository = playerRepository;
         this.userRepository = userRepository;
-        this.matchRepository = matchRepository;
-        this.invitationRepository = invitationRepository;
         this.groupAccess = groupAccess;
         this.limits = limits;
+        this.events = events;
     }
 
     // Der Ersteller wird Admin; sein Spielername in der Gruppe ist standardmäßig der Benutzername
@@ -174,6 +174,13 @@ public class GroupService {
         lastMembers.forEach(member -> deleteGroupData(member.getGroup().getId()));
     }
 
+    // Läuft in der Transaktion, die den Account löscht; eine Exception hier bricht das Löschen ab
+    @EventListener
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void onAccountDeletion(AccountDeletionRequested event) {
+        releaseMemberships(event.userId());
+    }
+
     private void releaseMembership(Player member) {
         requireCanLeave(member);
         if (isOnlyMember(member)) {
@@ -203,10 +210,10 @@ public class GroupService {
         return playerRepository.countByGroupIdAndRoleAndUserIsNotNull(admin.getGroup().getId(), Role.ADMIN) <= 1;
     }
 
-    // Reihenfolge wegen der Fremdschlüssel: Matches, Einladungen, Spieler, dann die Gruppe
+    // Reihenfolge wegen der Fremdschlüssel: erst alles, was andere Kontexte an Gruppe und Spielern hängen haben
+    // (Matches, Einladungen), dann die Spieler, dann die Gruppe
     private void deleteGroupData(Long groupId) {
-        matchRepository.deleteAllOfGroup(groupId);
-        invitationRepository.deleteAllOfGroup(groupId);
+        events.publishEvent(new GroupDeletionRequested(groupId));
         playerRepository.deleteAllOfGroup(groupId);
         groupRepository.deleteGroup(groupId);
     }

@@ -3,6 +3,7 @@ package de.niklasvoelker.beerpongstats.invitation;
 import de.niklasvoelker.beerpongstats.account.AppUser;
 import de.niklasvoelker.beerpongstats.account.AppUserRepository;
 import de.niklasvoelker.beerpongstats.account.UnknownUserException;
+import de.niklasvoelker.beerpongstats.group.GroupDeletionRequested;
 import de.niklasvoelker.beerpongstats.group.GroupAccess;
 import de.niklasvoelker.beerpongstats.group.GroupConflictException;
 import de.niklasvoelker.beerpongstats.group.GroupLimits;
@@ -421,5 +422,12 @@ class InvitationServiceTest {
 
         verify(invitationRepository, never()).consumeUse(anyLong(), any());
         verify(playerRepository, never()).saveAndFlush(any());
+    }
+
+    @Test
+    void onGroupDeletion_shouldDeleteTheDataOfThatGroup() {
+        invitationService.onGroupDeletion(new GroupDeletionRequested(10L));
+
+        verify(invitationRepository).deleteAllOfGroup(10L);
     }
 }

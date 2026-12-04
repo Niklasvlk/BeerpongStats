@@ -1,6 +1,6 @@
 package de.niklasvoelker.beerpongstats.account;
 
-import de.niklasvoelker.beerpongstats.group.GroupService;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -20,12 +20,13 @@ public class UserService {
 
     private final AppUserRepository repository;
     private final PasswordEncoder passwordEncoder;
-    private final GroupService groupService;
+    private final ApplicationEventPublisher events;
 
-    public UserService(AppUserRepository repository, PasswordEncoder passwordEncoder, GroupService groupService) {
+    public UserService(AppUserRepository repository, PasswordEncoder passwordEncoder,
+                       ApplicationEventPublisher events) {
         this.repository = repository;
         this.passwordEncoder = passwordEncoder;
-        this.groupService = groupService;
+        this.events = events;
     }
 
     public AppUser register(String username, String password) {
@@ -72,7 +73,7 @@ public class UserService {
     // Gibt es den Benutzer nicht mehr, ist nichts zu tun (z. B. zweiter Löschversuch mit alter Session).
     @Transactional
     public void deleteUser(Long id) {
-        groupService.releaseMemberships(id);
+        events.publishEvent(new AccountDeletionRequested(id));
         repository.deleteById(id);
     }
 }
