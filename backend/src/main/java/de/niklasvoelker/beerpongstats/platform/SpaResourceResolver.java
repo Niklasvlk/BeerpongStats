@@ -9,7 +9,7 @@ import java.io.IOException;
  * Liefert statische Dateien aus, fällt für unbekannte Pfade aber auf die index.html der Angular-App zurück,
  * damit Deep-Links wie /players/3 beim Neuladen funktionieren. /api bleibt davon ausgenommen (echtes 404).
  */
-public class SpaResourceResolver extends PathResourceResolver {
+class SpaResourceResolver extends PathResourceResolver {
 
     @Override
     protected Resource getResource(String resourcePath, Resource location) throws IOException {

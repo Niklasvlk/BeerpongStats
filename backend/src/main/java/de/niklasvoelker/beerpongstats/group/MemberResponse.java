@@ -5,7 +5,7 @@ import de.niklasvoelker.beerpongstats.platform.Timestamps;
 import java.time.Instant;
 
 // active = der Spieler gehört zu einem Account; sonst ist er ein ehemaliges Mitglied
-public record MemberResponse(
+record MemberResponse(
         Long id,
         String name,
         String role,

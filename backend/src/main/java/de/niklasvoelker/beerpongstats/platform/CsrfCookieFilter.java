@@ -10,7 +10,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 
 // Erzwingt das Laden des (verzögerten) CSRF-Tokens, damit das XSRF-TOKEN-Cookie bei jeder Antwort gesetzt wird
-public class CsrfCookieFilter extends OncePerRequestFilter {
+class CsrfCookieFilter extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)

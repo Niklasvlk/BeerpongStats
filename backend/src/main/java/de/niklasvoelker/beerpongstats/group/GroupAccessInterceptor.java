@@ -16,7 +16,7 @@ import org.springframework.web.util.pattern.PathPatternParser;
  * Lässt Anfragen unter /api/groups/{groupId}/... nur für Mitglieder dieser Gruppe durch. Die Prüfung hängt am Pfad
  * und nicht an den einzelnen Endpoints, damit ein neuer Endpoint sie nicht vergessen kann.
  */
-public class GroupAccessInterceptor implements HandlerInterceptor {
+class GroupAccessInterceptor implements HandlerInterceptor {
 
     static final String PATTERN = "/api/groups/{groupId}/**";
 

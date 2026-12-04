@@ -6,7 +6,7 @@ import de.niklasvoelker.beerpongstats.platform.Timestamps;
 import java.time.Instant;
 
 // Der Token wird nur diesmal ausgeliefert, gespeichert ist davon nur der Hash
-public record CreatedInvitationResponse(
+record CreatedInvitationResponse(
         Long id,
         String token,
         Instant expiresAt,

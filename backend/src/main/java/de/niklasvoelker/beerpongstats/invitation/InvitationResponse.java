@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 
 // Metadaten einer Einladung. Den Token enthält nur die Antwort auf das Erstellen (CreatedInvitationResponse).
-public record InvitationResponse(
+record InvitationResponse(
         Long id,
         Instant createdAt,
         Instant expiresAt,

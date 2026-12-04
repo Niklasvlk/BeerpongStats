@@ -163,7 +163,7 @@ public class GroupService {
      * möglich ist, damit nichts halb passiert.
      */
     @Transactional
-    public void releaseMemberships(Long userId) {
+    void releaseMemberships(Long userId) {
         List<Player> memberships = playerRepository.findMemberships(userId);
         memberships.forEach(this::requireCanLeave);
 

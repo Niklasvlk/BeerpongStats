@@ -7,7 +7,7 @@ import java.time.Instant;
 import java.util.Objects;
 import java.util.stream.Stream;
 
-public record MatchResponse(
+record MatchResponse(
         Long id,
         PlayerRef winner1,
         PlayerRef winner2,

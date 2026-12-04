@@ -4,7 +4,7 @@ import de.niklasvoelker.beerpongstats.platform.Timestamps;
 
 import java.time.Instant;
 
-public record PlayerResponse(
+record PlayerResponse(
         Long id,
         String name,
         int wins,

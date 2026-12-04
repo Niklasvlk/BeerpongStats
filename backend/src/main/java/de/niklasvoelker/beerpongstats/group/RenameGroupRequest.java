@@ -1,4 +1,4 @@
 package de.niklasvoelker.beerpongstats.group;
 
-public record RenameGroupRequest(String name) {
+record RenameGroupRequest(String name) {
 }

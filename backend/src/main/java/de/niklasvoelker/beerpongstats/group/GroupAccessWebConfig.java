@@ -5,7 +5,7 @@ import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
-public class GroupAccessWebConfig implements WebMvcConfigurer {
+class GroupAccessWebConfig implements WebMvcConfigurer {
 
     private final GroupAccess groupAccess;
 
