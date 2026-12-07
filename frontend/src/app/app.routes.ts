@@ -1,8 +1,8 @@
 import { Routes } from '@angular/router';
-import { authGuard } from './auth-guard';
-import { groupGuard } from './group-guard';
-import { startGuard } from './start-guard';
-import { NewMatch } from './pages/forms/new-match';
+import { authGuard } from './guards/auth-guard';
+import { groupGuard } from './guards/group-guard';
+import { startGuard } from './guards/start-guard';
+import { NewMatch } from './pages/matches/new-match';
 import { GroupList } from './pages/groups/group-list';
 import { Home } from './pages/home/home';
 import { Datenschutz } from './pages/legal/datenschutz';
@@ -14,9 +14,9 @@ import { MatchList } from './pages/matches/match-list';
 import { GroupSettings } from './pages/settings/group-settings';
 import { PlayerDetails } from './pages/players/player-details';
 import { PlayerList } from './pages/players/player-list';
-import { Login } from './pages/profile/login';
-import { Profile } from './pages/profile/profile';
-import { Register } from './pages/profile/register';
+import { Login } from './pages/account/login';
+import { Profile } from './pages/account/profile';
+import { Register } from './pages/account/register';
 
 export const routes: Routes = [
   { path: '', component: Landing, canActivate: [startGuard] },

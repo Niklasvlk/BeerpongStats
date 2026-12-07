@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { AuthApi } from './api/auth-api';
-import { GroupApi } from './api/group-api';
+import { AuthApi } from '../api/auth-api';
+import { GroupApi } from '../api/group-api';
 
 // Die Startseite ist nur für Besucher ohne Login. Wer angemeldet ist, landet direkt in seiner Gruppe.
 export const startGuard: CanActivateFn = () => {

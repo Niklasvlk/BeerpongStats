@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { catchError, map, of } from 'rxjs';
-import { GroupApi } from './api/group-api';
+import { GroupApi } from '../api/group-api';
 
 // Lässt nur Mitglieder in /g/:groupId und merkt sich die geöffnete Gruppe für die Navigation
 export const groupGuard: CanActivateFn = (route) => {
