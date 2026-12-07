@@ -7,6 +7,8 @@ import { MatchApi } from '../../api/match-api';
 import { PlayerApi } from '../../api/player-api';
 import { errorMessage } from '../../shared/error-message';
 
+const CUPS_VALIDATORS = [Validators.min(0), Validators.max(10)];
+
 @Component({
   selector: 'app-new-match',
   imports: [ReactiveFormsModule],
@@ -30,17 +32,15 @@ export class NewMatch {
     this.players.hasValue() ? this.players.value().map((player) => player.name) : [],
   );
 
-  private readonly cups = () => new FormControl<number | null>(null, [Validators.min(0), Validators.max(10)]);
-
   protected readonly form = new FormGroup({
     winner1: new FormControl('', { nonNullable: true, validators: Validators.required }),
-    winner1Cups: this.cups(),
+    winner1Cups: new FormControl<number | null>(null, CUPS_VALIDATORS),
     winner2: new FormControl('', { nonNullable: true }),
-    winner2Cups: this.cups(),
+    winner2Cups: new FormControl<number | null>(null, CUPS_VALIDATORS),
     loser1: new FormControl('', { nonNullable: true, validators: Validators.required }),
-    loser1Cups: this.cups(),
+    loser1Cups: new FormControl<number | null>(null, CUPS_VALIDATORS),
     loser2: new FormControl('', { nonNullable: true }),
-    loser2Cups: this.cups(),
+    loser2Cups: new FormControl<number | null>(null, CUPS_VALIDATORS),
   });
   protected readonly error = signal<string | null>(null);
   protected readonly submitting = signal(false);
