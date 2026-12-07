@@ -27,10 +27,16 @@
         @if (isAdmin() && member.active) {
           <div class="row-actions">
             @if (member.role === 'MEMBER') {
-              <button type="button" class="btn-secondary" (click)="setRole(member, 'ADMIN')">Zum Admin machen</button>
-              <button type="button" class="btn-danger btn-small" (click)="remove(member)">Entfernen</button>
+              <button type="button" class="btn-secondary" (click)="setRole(member, 'ADMIN')">
+                Zum Admin machen
+              </button>
+              <button type="button" class="btn-danger btn-small" (click)="remove(member)">
+                Entfernen
+              </button>
             } @else {
-              <button type="button" class="btn-secondary" (click)="setRole(member, 'MEMBER')">Zum Mitglied machen</button>
+              <button type="button" class="btn-secondary" (click)="setRole(member, 'MEMBER')">
+                Zum Mitglied machen
+              </button>
             }
           </div>
         }

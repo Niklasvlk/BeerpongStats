@@ -14,30 +14,38 @@ export class GroupApi {
 
   readonly groups = this.list.asReadonly();
   // Die zuletzt geöffnete Gruppe, solange der Benutzer noch Mitglied ist
-  readonly current = computed(() => this.list().find((group) => group.id === this.currentId()) ?? null);
+  readonly current = computed(
+    () => this.list().find((group) => group.id === this.currentId()) ?? null,
+  );
 
   load(): Observable<Group[]> {
     return this.http.get<Group[]>('/api/groups').pipe(tap((groups) => this.list.set(groups)));
   }
 
   create(request: CreateGroupRequest): Observable<Group> {
-    return this.http.post<Group>('/api/groups', request).pipe(tap((group) => this.list.update((all) => [...all, group])));
+    return this.http
+      .post<Group>('/api/groups', request)
+      .pipe(tap((group) => this.list.update((all) => [...all, group])));
   }
 
   // Tritt über einen Einladungslink bei; die Gruppe ist danach geöffnet
   join(token: string, displayName?: string): Observable<Group> {
-    return this.http.post<Group>(`/api/invitations/${encodeURIComponent(token)}/accept`, { displayName }).pipe(
-      tap((group) => {
-        this.list.update((all) => [...all.filter((g) => g.id !== group.id), group]);
-        this.open(group.id);
-      }),
-    );
+    return this.http
+      .post<Group>(`/api/invitations/${encodeURIComponent(token)}/accept`, { displayName })
+      .pipe(
+        tap((group) => {
+          this.list.update((all) => [...all.filter((g) => g.id !== group.id), group]);
+          this.open(group.id);
+        }),
+      );
   }
 
   rename(groupId: number, name: string): Observable<Group> {
     return this.http
       .patch<Group>(`/api/groups/${groupId}`, { name })
-      .pipe(tap((group) => this.list.update((all) => all.map((g) => (g.id === group.id ? group : g)))));
+      .pipe(
+        tap((group) => this.list.update((all) => all.map((g) => (g.id === group.id ? group : g)))),
+      );
   }
 
   // Löscht die Gruppe samt Matches, Spielern und Einladungen
@@ -46,7 +54,9 @@ export class GroupApi {
   }
 
   leave(groupId: number): Observable<void> {
-    return this.http.delete<void>(`/api/groups/${groupId}/members/me`).pipe(tap(() => this.forget(groupId)));
+    return this.http
+      .delete<void>(`/api/groups/${groupId}/members/me`)
+      .pipe(tap(() => this.forget(groupId)));
   }
 
   // Merkt sich die geöffnete Gruppe für die Navigation und für den nächsten Besuch

@@ -17,7 +17,9 @@
           <div class="player-stats">
             <span>Wins: {{ group.wins }}</span>
             <span>Losses: {{ group.losses }}</span>
-            <span [style.color]="winRateColor(group.winRate)">{{ group.winRate | percent: '1.2-2' }}</span>
+            <span [style.color]="winRateColor(group.winRate)">{{
+              group.winRate | percent: '1.2-2'
+            }}</span>
             <span>Avg Cups: {{ group.avgCups | number: '1.2-2' }}</span>
           </div>
         </a>
@@ -26,8 +28,10 @@
       }
     </div>
 
-    <div style="margin-top: 20px;">
-      <button type="button" class="btn-primary" style="margin-bottom: 10px;" (click)="logout()">Logout</button>
+    <div style="margin-top: 20px">
+      <button type="button" class="btn-primary" style="margin-bottom: 10px" (click)="logout()">
+        Logout
+      </button>
       <button type="button" class="btn-danger" (click)="deleteAccount()">Account löschen</button>
     </div>
     @if (error(); as message) {

@@ -7,8 +7,9 @@
     @let invitation = preview.value();
     <div class="form-card">
       <p>
-        Du wurdest zur Gruppe <strong>{{ invitation.groupName }}</strong> eingeladen
-        ({{ invitation.memberCount === 1 ? '1 Mitglied' : invitation.memberCount + ' Mitglieder' }}).
+        Du wurdest zur Gruppe <strong>{{ invitation.groupName }}</strong> eingeladen ({{
+          invitation.memberCount === 1 ? '1 Mitglied' : invitation.memberCount + ' Mitglieder'
+        }}).
       </p>
 
       @if (auth.currentUser(); as user) {
@@ -17,11 +18,15 @@
             <input
               type="text"
               formControlName="displayName"
-              [placeholder]="'Dein Spielername in der Gruppe (optional, sonst ' + user.username + ')'"
+              [placeholder]="
+                'Dein Spielername in der Gruppe (optional, sonst ' + user.username + ')'
+              "
             />
           </div>
           <div class="form-row">
-            <button type="submit" class="btn-primary" [disabled]="form.invalid || submitting()">Join Group</button>
+            <button type="submit" class="btn-primary" [disabled]="form.invalid || submitting()">
+              Join Group
+            </button>
           </div>
         </form>
         @if (error(); as message) {
@@ -30,8 +35,12 @@
       } @else {
         <p class="muted">Um beizutreten, brauchst du einen Account.</p>
         <div class="landing-actions">
-          <a routerLink="/register" [queryParams]="{ returnUrl: returnUrl() }" class="btn-primary">Register</a>
-          <a routerLink="/login" [queryParams]="{ returnUrl: returnUrl() }" class="btn-secondary">Login</a>
+          <a routerLink="/register" [queryParams]="{ returnUrl: returnUrl() }" class="btn-primary"
+            >Register</a
+          >
+          <a routerLink="/login" [queryParams]="{ returnUrl: returnUrl() }" class="btn-secondary"
+            >Login</a
+          >
         </div>
       }
     </div>

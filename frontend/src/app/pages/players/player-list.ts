@@ -27,12 +27,16 @@ export class PlayerList {
   protected readonly players = rxResource({
     params: () => ({ group: this.group(), sort: this.sort(), name: this.name() }),
     stream: ({ params }) =>
-      params.name ? this.api.search(params.group, params.name) : this.api.list(params.group, params.sort),
+      params.name
+        ? this.api.search(params.group, params.name)
+        : this.api.list(params.group, params.sort),
   });
   protected readonly list = listValue(this.players);
   protected readonly winRateColor = winRateColor;
 
   protected search(name: string): void {
-    this.router.navigate(['/g', this.group(), 'players'], { queryParams: { name: name.trim() || null } });
+    this.router.navigate(['/g', this.group(), 'players'], {
+      queryParams: { name: name.trim() || null },
+    });
   }
 }
