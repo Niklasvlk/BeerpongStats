@@ -10,6 +10,7 @@ export const startGuard: CanActivateFn = () => {
   }
   const groups = inject(GroupApi);
   const all = groups.groups();
-  const target = all.find((group) => group.id === groups.lastOpenedId()) ?? (all.length === 1 ? all[0] : null);
+  const target =
+    all.find((group) => group.id === groups.lastOpenedId()) ?? (all.length === 1 ? all[0] : null);
   return inject(Router).createUrlTree(target ? ['/g', target.id] : ['/groups']);
 };

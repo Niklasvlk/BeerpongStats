@@ -6,7 +6,9 @@
         <div class="card-title">{{ player.name }}</div>
         <div class="card-stat">
           Win Rate:
-          <span [style.color]="winRateColor(player.winRate)">{{ player.winRate | percent: '1.2-2' }}</span>
+          <span [style.color]="winRateColor(player.winRate)">{{
+            player.winRate | percent: '1.2-2'
+          }}</span>
         </div>
       </a>
     }

@@ -8,7 +8,9 @@ import { Match } from '../api/models';
   imports: [RouterLink, DatePipe],
   template: `
     <a class="match-card" [routerLink]="['/g', groupId(), 'matches', match().id]">
-      <div class="match-date">{{ (match().playedAt | date: 'dd.MM.yyyy HH:mm') ?? 'kein Datum' }}</div>
+      <div class="match-date">
+        {{ (match().playedAt | date: 'dd.MM.yyyy HH:mm') ?? 'kein Datum' }}
+      </div>
       <div class="match-teams">
         <div class="team winners">
           <span>{{ match().winner1.name }}</span>

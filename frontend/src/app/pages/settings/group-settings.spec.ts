@@ -36,7 +36,12 @@ const alice = member(1, 'Alice', 'ADMIN');
 const bob = member(2, 'Bob', 'MEMBER');
 const carl = member(3, 'Carl', 'MEMBER', false);
 
-const invitation = (id: number, status: Invitation['status'], uses = 0, maxUses: number | null = null): Invitation => ({
+const invitation = (
+  id: number,
+  status: Invitation['status'],
+  uses = 0,
+  maxUses: number | null = null,
+): Invitation => ({
   id,
   createdAt: '2026-01-01T12:00:00Z',
   expiresAt: '2026-01-08T12:00:00Z',
@@ -78,7 +83,8 @@ describe('group settings', () => {
   const text = () => root().textContent ?? '';
   const url = () => TestBed.inject(Router).url;
   const button = (label: string) =>
-    Array.from(root().querySelectorAll('button')).find((b) => b.textContent?.trim() === label) as HTMLButtonElement | undefined;
+    Array.from(root().querySelectorAll('button')).find((b) => b.textContent?.trim() === label) as
+      HTMLButtonElement | undefined;
   const click = (label: string) => {
     const target = button(label);
     expect(target, `Button "${label}"`).toBeDefined();
@@ -117,9 +123,21 @@ describe('group settings', () => {
     expect(text()).toContain('Du');
     // Bob (Mitglied): befördern und entfernen; Alice (Admin): herabstufen; Carl (ohne Account): nichts
     expect(root().querySelectorAll('button:not([type="submit"])').length).toBeGreaterThan(0);
-    expect(Array.from(root().querySelectorAll('button')).filter((b) => b.textContent?.includes('Zum Admin machen'))).toHaveLength(1);
-    expect(Array.from(root().querySelectorAll('button')).filter((b) => b.textContent?.includes('Entfernen'))).toHaveLength(1);
-    expect(Array.from(root().querySelectorAll('button')).filter((b) => b.textContent?.includes('Zum Mitglied machen'))).toHaveLength(1);
+    expect(
+      Array.from(root().querySelectorAll('button')).filter((b) =>
+        b.textContent?.includes('Zum Admin machen'),
+      ),
+    ).toHaveLength(1);
+    expect(
+      Array.from(root().querySelectorAll('button')).filter((b) =>
+        b.textContent?.includes('Entfernen'),
+      ),
+    ).toHaveLength(1);
+    expect(
+      Array.from(root().querySelectorAll('button')).filter((b) =>
+        b.textContent?.includes('Zum Mitglied machen'),
+      ),
+    ).toHaveLength(1);
   });
 
   it('a plain member sees the members but cannot manage anything', async () => {
@@ -145,14 +163,20 @@ describe('group settings', () => {
     (await expectReload('/api/groups/7/members')).flush([alice, { ...bob, role: 'ADMIN' }]);
     await settle();
 
-    expect(Array.from(root().querySelectorAll('button')).filter((b) => b.textContent?.includes('Zum Mitglied machen'))).toHaveLength(2);
+    expect(
+      Array.from(root().querySelectorAll('button')).filter((b) =>
+        b.textContent?.includes('Zum Mitglied machen'),
+      ),
+    ).toHaveLength(2);
   });
 
   it('demoting an admin sends the member role', async () => {
     await open(admin, [alice, { ...bob, role: 'ADMIN' }]);
 
     click('Zum Mitglied machen');
-    expect(http.expectOne({ method: 'PATCH', url: '/api/groups/7/members/1' }).request.body).toEqual({ role: 'MEMBER' });
+    expect(
+      http.expectOne({ method: 'PATCH', url: '/api/groups/7/members/1' }).request.body,
+    ).toEqual({ role: 'MEMBER' });
     http.match('/api/groups/7/members');
   });
 
@@ -163,9 +187,14 @@ describe('group settings', () => {
 
     // Die erste Zeile ist die eigene (Alice, Spieler 1)
     click('Zum Mitglied machen');
-    http.expectOne({ method: 'PATCH', url: '/api/groups/7/members/1' }).flush({ ...alice, role: 'MEMBER' });
+    http
+      .expectOne({ method: 'PATCH', url: '/api/groups/7/members/1' })
+      .flush({ ...alice, role: 'MEMBER' });
     http.expectOne('/api/groups').flush([{ ...admin, role: 'MEMBER' }]);
-    (await expectReload('/api/groups/7/members')).flush([{ ...alice, role: 'MEMBER' }, { ...bob, role: 'ADMIN' }]);
+    (await expectReload('/api/groups/7/members')).flush([
+      { ...alice, role: 'MEMBER' },
+      { ...bob, role: 'ADMIN' },
+    ]);
     await settle();
 
     expect(TestBed.inject(GroupApi).groups()[0].role).toBe('MEMBER');
@@ -183,13 +212,19 @@ describe('group settings', () => {
     await open(admin, [alice, bob]);
 
     click('Zum Admin machen');
-    http.expectOne({ method: 'PATCH', url: '/api/groups/7/members/2' }).flush({ ...bob, role: 'ADMIN' });
+    http
+      .expectOne({ method: 'PATCH', url: '/api/groups/7/members/2' })
+      .flush({ ...bob, role: 'ADMIN' });
     http.expectOne('/api/groups').flush(null, serverError);
     (await expectReload('/api/groups/7/members')).flush([alice, { ...bob, role: 'ADMIN' }]);
     await settle();
 
     // Die Mitgliederliste ist aktuell, es steht kein Fehler da, und die bisherige Gruppenliste bleibt erhalten
-    expect(Array.from(root().querySelectorAll('button')).filter((b) => b.textContent?.includes('Zum Mitglied machen'))).toHaveLength(2);
+    expect(
+      Array.from(root().querySelectorAll('button')).filter((b) =>
+        b.textContent?.includes('Zum Mitglied machen'),
+      ),
+    ).toHaveLength(2);
     expect(text()).not.toContain('konnten nicht geladen werden');
     expect(TestBed.inject(GroupApi).groups()).toHaveLength(1);
   });
@@ -198,10 +233,12 @@ describe('group settings', () => {
     await open(admin, [alice]);
 
     click('Zum Mitglied machen');
-    http.expectOne('/api/groups/7/members/1').flush(
-      { status: 409, title: 'Conflict', detail: 'Die Gruppe braucht mindestens einen Admin.' },
-      { status: 409, statusText: 'Conflict' },
-    );
+    http
+      .expectOne('/api/groups/7/members/1')
+      .flush(
+        { status: 409, title: 'Conflict', detail: 'Die Gruppe braucht mindestens einen Admin.' },
+        { status: 409, statusText: 'Conflict' },
+      );
     await settle();
 
     http.expectNone('/api/groups');
@@ -238,10 +275,12 @@ describe('group settings', () => {
     await open(admin, [alice]);
 
     click('Zum Mitglied machen');
-    http.expectOne('/api/groups/7/members/1').flush(
-      { status: 409, title: 'Conflict', detail: 'Die Gruppe braucht mindestens einen Admin.' },
-      { status: 409, statusText: 'Conflict' },
-    );
+    http
+      .expectOne('/api/groups/7/members/1')
+      .flush(
+        { status: 409, title: 'Conflict', detail: 'Die Gruppe braucht mindestens einen Admin.' },
+        { status: 409, statusText: 'Conflict' },
+      );
     await settle();
 
     expect(text()).toContain('mindestens einen Admin');
@@ -253,7 +292,9 @@ describe('group settings', () => {
     http.expectOne('/api/groups').flush([plainMember]);
 
     await harness.navigateByUrl('/g/7/settings');
-    http.expectOne('/api/groups/7/members').flush(null, { status: 500, statusText: 'Server Error' });
+    http
+      .expectOne('/api/groups/7/members')
+      .flush(null, { status: 500, statusText: 'Server Error' });
     await settle();
 
     expect(text()).toContain('Die Mitglieder konnten nicht geladen werden.');
@@ -262,14 +303,22 @@ describe('group settings', () => {
   // --- Einladungen ---
 
   it('lists the invitations with their state but never a link', async () => {
-    await open(admin, [alice], [invitation(1, 'ACTIVE', 1, 5), invitation(2, 'REVOKED'), invitation(3, 'EXHAUSTED', 2, 2)]);
+    await open(
+      admin,
+      [alice],
+      [invitation(1, 'ACTIVE', 1, 5), invitation(2, 'REVOKED'), invitation(3, 'EXHAUSTED', 2, 2)],
+    );
 
     expect(text()).toContain('aktiv');
     expect(text()).toContain('widerrufen');
     expect(text()).toContain('aufgebraucht');
     expect(text()).toContain('1 von 5 Nutzungen');
     // Nur aktive Einladungen lassen sich widerrufen
-    expect(Array.from(root().querySelectorAll('button')).filter((b) => b.textContent?.includes('Widerrufen'))).toHaveLength(1);
+    expect(
+      Array.from(root().querySelectorAll('button')).filter((b) =>
+        b.textContent?.includes('Widerrufen'),
+      ),
+    ).toHaveLength(1);
     expect(root().querySelector('input[readonly]')).toBeNull();
   });
 
@@ -311,12 +360,16 @@ describe('group settings', () => {
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
     await open(admin, [alice]);
     click('Create Invitation Link');
-    http.expectOne({ method: 'POST', url: '/api/groups/7/invitations' }).flush({ id: 9, token: 'abc', expiresAt: '2026-01-08T12:00:00Z', maxUses: null });
+    http
+      .expectOne({ method: 'POST', url: '/api/groups/7/invitations' })
+      .flush({ id: 9, token: 'abc', expiresAt: '2026-01-08T12:00:00Z', maxUses: null });
     (await expectReload('/api/groups/7/invitations')).flush([]);
     await settle();
 
     click('Kopieren');
-    await vi.waitFor(() => expect(writeText).toHaveBeenCalledWith(`${document.location.origin}/join/abc`));
+    await vi.waitFor(() =>
+      expect(writeText).toHaveBeenCalledWith(`${document.location.origin}/join/abc`),
+    );
     await settle();
 
     expect(text()).toContain('Link kopiert.');
@@ -326,7 +379,9 @@ describe('group settings', () => {
     Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true });
     await open(admin, [alice]);
     click('Create Invitation Link');
-    http.expectOne({ method: 'POST', url: '/api/groups/7/invitations' }).flush({ id: 9, token: 'abc', expiresAt: '2026-01-08T12:00:00Z', maxUses: null });
+    http
+      .expectOne({ method: 'POST', url: '/api/groups/7/invitations' })
+      .flush({ id: 9, token: 'abc', expiresAt: '2026-01-08T12:00:00Z', maxUses: null });
     (await expectReload('/api/groups/7/invitations')).flush([]);
     await settle();
 
@@ -353,10 +408,12 @@ describe('group settings', () => {
     await open(admin, [alice]);
 
     click('Create Invitation Link');
-    http.expectOne({ method: 'POST', url: '/api/groups/7/invitations' }).flush(
-      { status: 403, title: 'Forbidden', detail: 'Das dürfen nur Admins der Gruppe.' },
-      { status: 403, statusText: 'Forbidden' },
-    );
+    http
+      .expectOne({ method: 'POST', url: '/api/groups/7/invitations' })
+      .flush(
+        { status: 403, title: 'Forbidden', detail: 'Das dürfen nur Admins der Gruppe.' },
+        { status: 403, statusText: 'Forbidden' },
+      );
     await settle();
 
     expect(text()).toContain('Das dürfen nur Admins der Gruppe.');
@@ -393,10 +450,12 @@ describe('group settings', () => {
     harness.detectChanges();
 
     click('Umbenennen');
-    http.expectOne({ method: 'PATCH', url: '/api/groups/7' }).flush(
-      { status: 403, title: 'Forbidden', detail: 'Das dürfen nur Admins der Gruppe.' },
-      { status: 403, statusText: 'Forbidden' },
-    );
+    http
+      .expectOne({ method: 'PATCH', url: '/api/groups/7' })
+      .flush(
+        { status: 403, title: 'Forbidden', detail: 'Das dürfen nur Admins der Gruppe.' },
+        { status: 403, statusText: 'Forbidden' },
+      );
     await settle();
 
     expect(text()).toContain('Das dürfen nur Admins der Gruppe.');
@@ -419,10 +478,17 @@ describe('group settings', () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true);
 
     click('Gruppe verlassen');
-    http.expectOne('/api/groups/7/members/me').flush(
-      { status: 409, title: 'Conflict', detail: "In der Gruppe 'Kumpels' bist du der letzte Admin. Mache zuerst jemand anderen zum Admin." },
-      { status: 409, statusText: 'Conflict' },
-    );
+    http
+      .expectOne('/api/groups/7/members/me')
+      .flush(
+        {
+          status: 409,
+          title: 'Conflict',
+          detail:
+            "In der Gruppe 'Kumpels' bist du der letzte Admin. Mache zuerst jemand anderen zum Admin.",
+        },
+        { status: 409, statusText: 'Conflict' },
+      );
     await settle();
 
     expect(text()).toContain('der letzte Admin');

@@ -23,7 +23,15 @@ export const match: Match = {
   playedAt: '2026-01-01T12:00:00',
 };
 
-export const max: Player = { id: 1, name: 'Max', wins: 0, losses: 0, winRate: 0, avgCups: 0, createdAt: '2026-01-01T12:00:00Z' };
+export const max: Player = {
+  id: 1,
+  name: 'Max',
+  wins: 0,
+  losses: 0,
+  winRate: 0,
+  avgCups: 0,
+  createdAt: '2026-01-01T12:00:00Z',
+};
 export const tom: Player = { ...max, id: 2, name: 'Tom' };
 
 export const kumpels: Group = {

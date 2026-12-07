@@ -59,7 +59,10 @@ describe('join page', () => {
   };
 
   const open = async (token = TOKEN) => {
-    const component = (await harness.navigateByUrl(`/join/${token}`)) as unknown as { form: FormGroup; join(): void };
+    const component = (await harness.navigateByUrl(`/join/${token}`)) as unknown as {
+      form: FormGroup;
+      join(): void;
+    };
     http.expectOne(`/api/invitations/${token}`).flush({ groupName: 'Kumpels', memberCount: 3 });
     await settle();
     return component;
@@ -96,7 +99,11 @@ describe('join page', () => {
     await vi.waitFor(() => expect(url()).toBe('/g/7'));
     http.expectOne('/api/groups/7/leaderboard').flush([]);
     http.expectOne('/api/groups/7/matches/recent').flush([]);
-    expect(TestBed.inject(GroupApi).groups().map((g) => g.id)).toEqual([7]);
+    expect(
+      TestBed.inject(GroupApi)
+        .groups()
+        .map((g) => g.id),
+    ).toEqual([7]);
   });
 
   it('joins without a name when none is given', async () => {
@@ -118,10 +125,16 @@ describe('join page', () => {
     const component = await open();
 
     component.join();
-    http.expectOne(`/api/invitations/${TOKEN}/accept`).flush(
-      { status: 409, title: 'Conflict', detail: "Der Name 'Max' ist in dieser Gruppe schon vergeben. Wähle einen anderen." },
-      { status: 409, statusText: 'Conflict' },
-    );
+    http
+      .expectOne(`/api/invitations/${TOKEN}/accept`)
+      .flush(
+        {
+          status: 409,
+          title: 'Conflict',
+          detail: "Der Name 'Max' ist in dieser Gruppe schon vergeben. Wähle einen anderen.",
+        },
+        { status: 409, statusText: 'Conflict' },
+      );
     await settle();
 
     expect(text()).toContain('schon vergeben');
@@ -132,10 +145,12 @@ describe('join page', () => {
   it('says so when the invitation is invalid and offers no way to join', async () => {
     signIn();
     await harness.navigateByUrl(`/join/${OTHER_TOKEN}`);
-    http.expectOne(`/api/invitations/${OTHER_TOKEN}`).flush(
-      { status: 410, title: 'Gone', detail: 'Diese Einladung ist ungültig oder abgelaufen.' },
-      { status: 410, statusText: 'Gone' },
-    );
+    http
+      .expectOne(`/api/invitations/${OTHER_TOKEN}`)
+      .flush(
+        { status: 410, title: 'Gone', detail: 'Diese Einladung ist ungültig oder abgelaufen.' },
+        { status: 410, statusText: 'Gone' },
+      );
     await settle();
 
     expect(text()).toContain('Diese Einladung ist ungültig oder abgelaufen.');
@@ -147,10 +162,12 @@ describe('join page', () => {
     const component = await open();
 
     component.join();
-    http.expectOne(`/api/invitations/${TOKEN}/accept`).flush(
-      { status: 410, title: 'Gone', detail: 'Diese Einladung ist ungültig oder abgelaufen.' },
-      { status: 410, statusText: 'Gone' },
-    );
+    http
+      .expectOne(`/api/invitations/${TOKEN}/accept`)
+      .flush(
+        { status: 410, title: 'Gone', detail: 'Diese Einladung ist ungültig oder abgelaufen.' },
+        { status: 410, statusText: 'Gone' },
+      );
     await settle();
 
     expect(text()).toContain('ungültig oder abgelaufen');
@@ -183,7 +200,9 @@ describe('join page', () => {
 
   it('a crafted link cannot be used to join even if the form is called directly', async () => {
     signIn();
-    const component = (await harness.navigateByUrl(`/join/${CRAFTED}`)) as unknown as { join(): void };
+    const component = (await harness.navigateByUrl(`/join/${CRAFTED}`)) as unknown as {
+      join(): void;
+    };
     await settle();
 
     component.join();
@@ -192,7 +211,13 @@ describe('join page', () => {
   });
 
   it('refuses tokens of the wrong length or with other characters', async () => {
-    for (const bad of ['abc', 'x'.repeat(42), 'x'.repeat(44), 'x'.repeat(42) + '.', 'x'.repeat(42) + '%25']) {
+    for (const bad of [
+      'abc',
+      'x'.repeat(42),
+      'x'.repeat(44),
+      'x'.repeat(42) + '.',
+      'x'.repeat(42) + '%25',
+    ]) {
       await harness.navigateByUrl(`/join/${bad}`);
       await settle();
 
@@ -213,6 +238,8 @@ describe('join page', () => {
   it('a link of the right form still goes to the API as before', async () => {
     await harness.navigateByUrl(`/join/${OTHER_TOKEN}`);
 
-    http.expectOne(`/api/invitations/${OTHER_TOKEN}`).flush({ groupName: 'Kumpels', memberCount: 3 });
+    http
+      .expectOne(`/api/invitations/${OTHER_TOKEN}`)
+      .flush({ groupName: 'Kumpels', memberCount: 3 });
   });
 });

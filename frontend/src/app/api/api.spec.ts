@@ -26,7 +26,9 @@ describe('API services', () => {
 
   beforeEach(() => {
     localStorage.clear();
-    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
     http = TestBed.inject(HttpTestingController);
   });
 
@@ -253,7 +255,9 @@ describe('API services', () => {
     // Auch wenn ein Aufrufer nicht prüft: Der Token darf den Pfad nicht verlassen
     it('preview encodes everything that is not a plain token', () => {
       TestBed.inject(InvitationApi).preview('a/../b?c#d').subscribe();
-      http.expectOne('/api/invitations/a%2F..%2Fb%3Fc%23d').flush({ groupName: 'x', memberCount: 1 });
+      http
+        .expectOne('/api/invitations/a%2F..%2Fb%3Fc%23d')
+        .flush({ groupName: 'x', memberCount: 1 });
     });
 
     it('join encodes everything that is not a plain token', () => {

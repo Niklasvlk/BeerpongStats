@@ -16,7 +16,19 @@ describe('isInvitationToken', () => {
 
   it('rejects everything that could change the path of a request', () => {
     const base = 'x'.repeat(40);
-    for (const bad of ['/..', '%2F.', '?a=', '#ab', '/ab', '../', ' ab', 'ab ', 'a\nb', 'ä'.repeat(3), '.'.repeat(3)]) {
+    for (const bad of [
+      '/..',
+      '%2F.',
+      '?a=',
+      '#ab',
+      '/ab',
+      '../',
+      ' ab',
+      'ab ',
+      'a\nb',
+      'ä'.repeat(3),
+      '.'.repeat(3),
+    ]) {
       expect(isInvitationToken(base + bad.padEnd(3, 'x').slice(0, 3)), bad).toBe(false);
     }
     expect(isInvitationToken('x/../../auth/logout?')).toBe(false);

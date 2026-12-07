@@ -41,7 +41,8 @@ describe('App', () => {
   it('always links the imprint and the privacy policy, signed in or not', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
-    const footer = () => Array.from(root(fixture).querySelectorAll('footer a')).map((a) => a.getAttribute('href'));
+    const footer = () =>
+      Array.from(root(fixture).querySelectorAll('footer a')).map((a) => a.getAttribute('href'));
     expect(footer()).toEqual(['/impressum', '/datenschutz']);
 
     signIn([]);
@@ -54,7 +55,9 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
 
-    const links = Array.from(root(fixture).querySelectorAll('nav a')).map((a) => a.textContent?.trim());
+    const links = Array.from(root(fixture).querySelectorAll('nav a')).map((a) =>
+      a.textContent?.trim(),
+    );
     expect(links).toEqual(['Login', 'Register']);
     expect(root(fixture).querySelector('.group-select')).toBeNull();
   });
@@ -87,7 +90,10 @@ describe('App', () => {
     fixture.detectChanges();
 
     const select = root(fixture).querySelector<HTMLSelectElement>('.group-select')!;
-    expect(Array.from(select.options).map((o) => o.textContent?.trim())).toEqual(['Kumpels', 'Uni']);
+    expect(Array.from(select.options).map((o) => o.textContent?.trim())).toEqual([
+      'Kumpels',
+      'Uni',
+    ]);
     expect(select.value).toBe('8');
     for (const path of ['newMatch', 'players', 'matches', 'settings']) {
       expect(root(fixture).querySelector(`nav a[href="/g/8/${path}"]`)).not.toBeNull();

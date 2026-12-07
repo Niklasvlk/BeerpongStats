@@ -10,16 +10,22 @@
             <span class="badge">Admin</span>
           }
         </div>
-        <div class="card-stat">{{ group.memberCount === 1 ? '1 Mitglied' : group.memberCount + ' Mitglieder' }}</div>
+        <div class="card-stat">
+          {{ group.memberCount === 1 ? '1 Mitglied' : group.memberCount + ' Mitglieder' }}
+        </div>
         <div class="card-stat">
           Deine Win Rate:
-          <span [style.color]="winRateColor(group.winRate)">{{ group.winRate | percent: '1.2-2' }}</span>
+          <span [style.color]="winRateColor(group.winRate)">{{
+            group.winRate | percent: '1.2-2'
+          }}</span>
         </div>
       </a>
     }
   </div>
   @if (groups().length === 0 && !loadFailed()) {
-    <p class="muted">Du bist noch in keiner Gruppe. Lege unten eine an oder lass dich per Einladungslink einladen.</p>
+    <p class="muted">
+      Du bist noch in keiner Gruppe. Lege unten eine an oder lass dich per Einladungslink einladen.
+    </p>
   }
   @if (loadFailed()) {
     <p class="error-text">Die Gruppen konnten nicht geladen werden.</p>
@@ -41,7 +47,9 @@
       />
     </div>
     <div class="form-row">
-      <button type="submit" class="btn-primary" [disabled]="form.invalid || submitting()">Create Group</button>
+      <button type="submit" class="btn-primary" [disabled]="form.invalid || submitting()">
+        Create Group
+      </button>
     </div>
     @if (error(); as message) {
       <p class="error-text">{{ message }}</p>

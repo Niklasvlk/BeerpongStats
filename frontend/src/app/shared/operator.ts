@@ -8,10 +8,11 @@ export const OPERATOR = {
   email: 'niklas.vlk200@gmail.com',
   // Der Anbieter, bei dem die App läuft (z. B. Render), sein Sitz und der Standort der Server
   hosting: 'Render',
-  hostingAddress: 'Render Services, Inc.\n' +
-                  '525 Brannan Street, Suite 300\n' +
-                  'San Francisco, CA 94107\n' +
-                  'Vereinigte Staaten (USA)',
+  hostingAddress:
+    'Render Services, Inc.\n' +
+    '525 Brannan Street, Suite 300\n' +
+    'San Francisco, CA 94107\n' +
+    'Vereinigte Staaten (USA)',
   hostingRegion: 'Frankfurt am Main',
   // Datum, an dem der Text zuletzt geprüft wurde
   updated: '30.10.2026',

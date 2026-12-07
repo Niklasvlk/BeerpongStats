@@ -17,18 +17,28 @@
       </label>
     </div>
     <div class="form-row">
-      <button type="submit" class="btn-primary" [disabled]="form.invalid || submitting()">Create Invitation Link</button>
+      <button type="submit" class="btn-primary" [disabled]="form.invalid || submitting()">
+        Create Invitation Link
+      </button>
     </div>
   </form>
 
   @if (created(); as invitation) {
     <div class="form-card invite-link">
       <p>
-        <strong>Dein Link:</strong> Er wird nur jetzt angezeigt. Später siehst du hier nur noch, wie oft er genutzt wurde.
+        <strong>Dein Link:</strong> Er wird nur jetzt angezeigt. Später siehst du hier nur noch, wie
+        oft er genutzt wurde.
       </p>
       <div class="form-row">
-        <input type="text" readonly [value]="link(invitation.token)" (focus)="$any($event.target).select()" />
-        <button type="button" class="btn-secondary" (click)="copy(invitation.token)">Kopieren</button>
+        <input
+          type="text"
+          readonly
+          [value]="link(invitation.token)"
+          (focus)="$any($event.target).select()"
+        />
+        <button type="button" class="btn-secondary" (click)="copy(invitation.token)">
+          Kopieren
+        </button>
       </div>
       @if (copyHint(); as hint) {
         <p class="muted">{{ hint }}</p>
@@ -46,11 +56,14 @@
         <div>
           <div class="player-name">
             Link vom {{ invitation.createdAt | date: 'dd.MM.yyyy HH:mm' }}
-            <span class="badge" [class.badge-muted]="invitation.status !== 'ACTIVE'">{{ statusLabel(invitation) }}</span>
+            <span class="badge" [class.badge-muted]="invitation.status !== 'ACTIVE'">{{
+              statusLabel(invitation)
+            }}</span>
           </div>
           <div class="player-stats">
             <span>
-              {{ invitation.uses }}{{ invitation.maxUses !== null ? ' von ' + invitation.maxUses : '' }}
+              {{ invitation.uses
+              }}{{ invitation.maxUses !== null ? ' von ' + invitation.maxUses : '' }}
               {{ invitation.uses === 1 && invitation.maxUses === null ? 'Nutzung' : 'Nutzungen' }}
             </span>
             <span>gültig bis {{ invitation.expiresAt | date: 'dd.MM.yyyy HH:mm' }}</span>
@@ -58,7 +71,9 @@
         </div>
         @if (invitation.status === 'ACTIVE') {
           <div class="row-actions">
-            <button type="button" class="btn-danger btn-small" (click)="revoke(invitation)">Widerrufen</button>
+            <button type="button" class="btn-danger btn-small" (click)="revoke(invitation)">
+              Widerrufen
+            </button>
           </div>
         }
       </div>

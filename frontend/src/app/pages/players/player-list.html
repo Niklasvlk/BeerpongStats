@@ -3,9 +3,24 @@
 
   <div class="sort-links">
     Sort by:
-    <a [routerLink]="['/g', group(), 'players']" [queryParams]="{ sort: 'winrate' }" class="btn-secondary">Winrate</a>
-    <a [routerLink]="['/g', group(), 'players']" [queryParams]="{ sort: 'avgCups' }" class="btn-secondary">Avg Cups</a>
-    <a [routerLink]="['/g', group(), 'players']" [queryParams]="{ sort: 'name' }" class="btn-secondary">Alphabet</a>
+    <a
+      [routerLink]="['/g', group(), 'players']"
+      [queryParams]="{ sort: 'winrate' }"
+      class="btn-secondary"
+      >Winrate</a
+    >
+    <a
+      [routerLink]="['/g', group(), 'players']"
+      [queryParams]="{ sort: 'avgCups' }"
+      class="btn-secondary"
+      >Avg Cups</a
+    >
+    <a
+      [routerLink]="['/g', group(), 'players']"
+      [queryParams]="{ sort: 'name' }"
+      class="btn-secondary"
+      >Alphabet</a
+    >
   </div>
 
   <form class="form-card" (submit)="search(query.value); $event.preventDefault()">
@@ -20,7 +35,9 @@
       <a class="player-card" [routerLink]="['/g', group(), 'players', player.id]">
         <div class="player-name">{{ player.name }}</div>
         <div class="player-stats">
-          <span [style.color]="winRateColor(player.winRate)">{{ player.winRate | percent: '1.2-2' }}</span>
+          <span [style.color]="winRateColor(player.winRate)">{{
+            player.winRate | percent: '1.2-2'
+          }}</span>
           <span>Avg Cups: {{ player.avgCups | number: '1.2-2' }}</span>
         </div>
       </a>
@@ -30,7 +47,7 @@
     <p class="error-text">Die Spieler konnten nicht geladen werden.</p>
   }
 
-  <div style="margin-top: 25px;">
+  <div style="margin-top: 25px">
     <a [routerLink]="['/g', group()]" class="btn-primary">Back to Home</a>
   </div>
 </section>

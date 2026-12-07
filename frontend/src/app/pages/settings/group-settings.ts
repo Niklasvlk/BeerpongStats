@@ -17,6 +17,8 @@ export class GroupSettings {
   readonly groupId = input.required<string>();
   protected readonly id = computed(() => Number(this.groupId()));
 
-  protected readonly group = computed(() => this.groups.groups().find((group) => group.id === this.id()) ?? null);
+  protected readonly group = computed(
+    () => this.groups.groups().find((group) => group.id === this.id()) ?? null,
+  );
   protected readonly isAdmin = computed(() => this.group()?.role === 'ADMIN');
 }

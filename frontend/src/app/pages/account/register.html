@@ -3,7 +3,12 @@
 
   <form class="form-card" [formGroup]="form" (ngSubmit)="submit()">
     <div class="form-row">
-      <input type="text" formControlName="username" placeholder="Benutzername" autocomplete="username" />
+      <input
+        type="text"
+        formControlName="username"
+        placeholder="Benutzername"
+        autocomplete="username"
+      />
     </div>
     <div class="form-row">
       <input
@@ -20,7 +25,9 @@
       <p class="error-text">Das Passwort darf höchstens 72 Zeichen lang sein.</p>
     }
     <div class="form-row">
-      <button type="submit" class="btn-primary" [disabled]="form.invalid || submitting()">Register</button>
+      <button type="submit" class="btn-primary" [disabled]="form.invalid || submitting()">
+        Register
+      </button>
     </div>
     @if (error(); as message) {
       <p class="error-text">{{ message }}</p>
@@ -28,7 +35,8 @@
   </form>
 
   <p class="muted auth-hint">
-    Mit der Registrierung speichern wir deinen Benutzernamen und dein Passwort (nur als Hash). Mehr dazu in der
+    Mit der Registrierung speichern wir deinen Benutzernamen und dein Passwort (nur als Hash). Mehr
+    dazu in der
     <a routerLink="/datenschutz">Datenschutzerklärung</a>.
   </p>
 

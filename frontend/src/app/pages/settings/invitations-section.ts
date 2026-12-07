@@ -30,7 +30,9 @@ export class InvitationsSection {
     params: () => this.groupId(),
     stream: ({ params }) => this.api.list(params),
   });
-  protected readonly list = computed(() => (this.invitations.hasValue() ? this.invitations.value() : []));
+  protected readonly list = computed(() =>
+    this.invitations.hasValue() ? this.invitations.value() : [],
+  );
 
   protected readonly validDays = [1, 3, 7, 14, 30];
   protected readonly form = inject(FormBuilder).group({
@@ -59,17 +61,22 @@ export class InvitationsSection {
     this.copyHint.set(null);
     const { expiresInDays, maxUses } = this.form.getRawValue();
 
-    this.api.create(this.groupId(), { expiresInDays: expiresInDays ?? undefined, maxUses: maxUses ?? undefined }).subscribe({
-      next: (created) => {
-        this.created.set(created);
-        this.submitting.set(false);
-        this.invitations.reload();
-      },
-      error: (err) => {
-        this.error.set(errorMessage(err));
-        this.submitting.set(false);
-      },
-    });
+    this.api
+      .create(this.groupId(), {
+        expiresInDays: expiresInDays ?? undefined,
+        maxUses: maxUses ?? undefined,
+      })
+      .subscribe({
+        next: (created) => {
+          this.created.set(created);
+          this.submitting.set(false);
+          this.invitations.reload();
+        },
+        error: (err) => {
+          this.error.set(errorMessage(err));
+          this.submitting.set(false);
+        },
+      });
   }
 
   protected async copy(token: string): Promise<void> {

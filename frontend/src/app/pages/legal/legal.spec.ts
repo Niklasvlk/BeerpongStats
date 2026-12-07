@@ -39,7 +39,11 @@ describe('legal pages', () => {
     localStorage.clear();
     Object.assign(OPERATOR, OPEN);
     TestBed.configureTestingModule({
-      providers: [provideRouter(routes, withComponentInputBinding()), provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        provideRouter(routes, withComponentInputBinding()),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+      ],
     });
     http = TestBed.inject(HttpTestingController);
     harness = await RouterTestingHarness.create();
@@ -140,16 +144,22 @@ describe('legal pages', () => {
 
   it('the imprint and the privacy policy link to each other', async () => {
     await harness.navigateByUrl('/impressum');
-    expect(Array.from(root().querySelectorAll('a')).map((a) => a.getAttribute('href'))).toContain('/datenschutz');
+    expect(Array.from(root().querySelectorAll('a')).map((a) => a.getAttribute('href'))).toContain(
+      '/datenschutz',
+    );
 
     await harness.navigateByUrl('/datenschutz');
-    expect(Array.from(root().querySelectorAll('a')).map((a) => a.getAttribute('href'))).toContain('/impressum');
+    expect(Array.from(root().querySelectorAll('a')).map((a) => a.getAttribute('href'))).toContain(
+      '/impressum',
+    );
   });
 
   it('the registration points to the privacy policy', async () => {
     await harness.navigateByUrl('/register');
 
-    expect(Array.from(root().querySelectorAll('a')).map((a) => a.getAttribute('href'))).toContain('/datenschutz');
+    expect(Array.from(root().querySelectorAll('a')).map((a) => a.getAttribute('href'))).toContain(
+      '/datenschutz',
+    );
   });
 });
 

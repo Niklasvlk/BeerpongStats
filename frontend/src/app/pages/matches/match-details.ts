@@ -29,7 +29,10 @@ export class MatchDetails {
   });
 
   protected winners(match: Match): Participant[] {
-    return this.participants([match.winner1, match.winner1Cups], [match.winner2, match.winner2Cups]);
+    return this.participants(
+      [match.winner1, match.winner1Cups],
+      [match.winner2, match.winner2Cups],
+    );
   }
 
   protected losers(match: Match): Participant[] {

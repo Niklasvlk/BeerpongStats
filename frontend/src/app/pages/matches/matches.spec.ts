@@ -31,7 +31,9 @@ describe('match pages', () => {
   it('match details shows an error for an unknown match', async () => {
     signIn();
     await harness.navigateByUrl('/g/7/matches/99');
-    http.expectOne('/api/groups/7/matches/99').flush(null, { status: 404, statusText: 'Not Found' });
+    http
+      .expectOne('/api/groups/7/matches/99')
+      .flush(null, { status: 404, statusText: 'Not Found' });
     await settle();
 
     expect(text()).toContain('Match nicht gefunden');
@@ -55,13 +57,18 @@ describe('match pages', () => {
     http.expectOne('/api/groups/7/players?sort=name').flush([max, tom]);
     await settle();
 
-    const options = Array.from((harness.routeNativeElement as HTMLElement).querySelectorAll('datalist option'));
+    const options = Array.from(
+      (harness.routeNativeElement as HTMLElement).querySelectorAll('datalist option'),
+    );
     expect(options.map((o) => o.getAttribute('value'))).toEqual(['Max', 'Tom']);
   });
 
   it('new match still works when the suggestions cannot be loaded', async () => {
     signIn();
-    const component = (await harness.navigateByUrl('/g/7/newMatch')) as unknown as { form: FormGroup; submit(): void };
+    const component = (await harness.navigateByUrl('/g/7/newMatch')) as unknown as {
+      form: FormGroup;
+      submit(): void;
+    };
     http.expectOne('/api/groups/7/players?sort=name').flush(null, serverError);
     await settle();
 
@@ -72,7 +79,10 @@ describe('match pages', () => {
 
   it('new match omits blank optional fields and returns to the group', async () => {
     signIn();
-    const component = (await harness.navigateByUrl('/g/7/newMatch')) as unknown as { form: FormGroup; submit(): void };
+    const component = (await harness.navigateByUrl('/g/7/newMatch')) as unknown as {
+      form: FormGroup;
+      submit(): void;
+    };
     http.expectOne('/api/groups/7/players?sort=name').flush([]);
     component.form.patchValue({ winner1: ' Max ', loser1: 'Tom', winner1Cups: 6, winner2: '  ' });
     component.submit();
@@ -96,14 +106,19 @@ describe('match pages', () => {
 
   it('new match shows the backend error message', async () => {
     signIn();
-    const component = (await harness.navigateByUrl('/g/7/newMatch')) as unknown as { form: FormGroup; submit(): void };
+    const component = (await harness.navigateByUrl('/g/7/newMatch')) as unknown as {
+      form: FormGroup;
+      submit(): void;
+    };
     http.expectOne('/api/groups/7/players?sort=name').flush([]);
     component.form.patchValue({ winner1: 'Max', loser1: 'Max' });
     component.submit();
-    http.expectOne('/api/groups/7/matches').flush(
-      { status: 400, title: 'Bad Request', detail: 'Ein Spieler darf nicht doppelt vorkommen.' },
-      { status: 400, statusText: 'Bad Request' },
-    );
+    http
+      .expectOne('/api/groups/7/matches')
+      .flush(
+        { status: 400, title: 'Bad Request', detail: 'Ein Spieler darf nicht doppelt vorkommen.' },
+        { status: 400, statusText: 'Bad Request' },
+      );
     harness.detectChanges();
 
     expect(text()).toContain('Ein Spieler darf nicht doppelt vorkommen.');

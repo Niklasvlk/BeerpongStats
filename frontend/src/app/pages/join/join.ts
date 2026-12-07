@@ -48,12 +48,14 @@ export class Join {
     this.submitting.set(true);
     this.error.set(null);
 
-    this.groups.join(this.token(), this.form.getRawValue().displayName.trim() || undefined).subscribe({
-      next: (group) => this.router.navigate(['/g', group.id]),
-      error: (err) => {
-        this.error.set(errorMessage(err));
-        this.submitting.set(false);
-      },
-    });
+    this.groups
+      .join(this.token(), this.form.getRawValue().displayName.trim() || undefined)
+      .subscribe({
+        next: (group) => this.router.navigate(['/g', group.id]),
+        error: (err) => {
+          this.error.set(errorMessage(err));
+          this.submitting.set(false);
+        },
+      });
   }
 }

@@ -29,7 +29,10 @@ describe('group list', () => {
 
   it('creating a group opens it', async () => {
     signIn([]);
-    const component = (await harness.navigateByUrl('/groups')) as unknown as { form: FormGroup; submit(): void };
+    const component = (await harness.navigateByUrl('/groups')) as unknown as {
+      form: FormGroup;
+      submit(): void;
+    };
     http.expectOne('/api/groups').flush([]);
 
     component.form.patchValue({ name: ' Kumpels ', displayName: '  ' });
@@ -44,15 +47,24 @@ describe('group list', () => {
 
   it('creating a group shows the reason when it is refused', async () => {
     signIn([]);
-    const component = (await harness.navigateByUrl('/groups')) as unknown as { form: FormGroup; submit(): void };
+    const component = (await harness.navigateByUrl('/groups')) as unknown as {
+      form: FormGroup;
+      submit(): void;
+    };
     http.expectOne('/api/groups').flush([]);
 
     component.form.patchValue({ name: 'Eins zu viel' });
     component.submit();
-    http.expectOne({ method: 'POST', url: '/api/groups' }).flush(
-      { status: 409, title: 'Conflict', detail: 'Du kannst höchstens in 20 Gruppen Mitglied sein.' },
-      { status: 409, statusText: 'Conflict' },
-    );
+    http
+      .expectOne({ method: 'POST', url: '/api/groups' })
+      .flush(
+        {
+          status: 409,
+          title: 'Conflict',
+          detail: 'Du kannst höchstens in 20 Gruppen Mitglied sein.',
+        },
+        { status: 409, statusText: 'Conflict' },
+      );
     await settle();
 
     expect(text()).toContain('höchstens in 20 Gruppen');

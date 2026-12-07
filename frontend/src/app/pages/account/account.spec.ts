@@ -50,10 +50,12 @@ describe('account pages', () => {
   it('login shows the reason for a failed attempt', async () => {
     const component = await harness.navigateByUrl('/login');
     fillAndSubmit(component, { username: 'Max', password: 'falsch' });
-    http.expectOne('/api/auth/login').flush(
-      { status: 401, title: 'Unauthorized', detail: 'Benutzername oder Passwort falsch' },
-      { status: 401, statusText: 'Unauthorized' },
-    );
+    http
+      .expectOne('/api/auth/login')
+      .flush(
+        { status: 401, title: 'Unauthorized', detail: 'Benutzername oder Passwort falsch' },
+        { status: 401, statusText: 'Unauthorized' },
+      );
     await settle();
 
     expect(text()).toContain('Benutzername oder Passwort falsch');
@@ -87,10 +89,16 @@ describe('account pages', () => {
   it('registration shows the reason when the name is taken', async () => {
     const component = await harness.navigateByUrl('/register');
     fillAndSubmit(component, { username: 'Max', password: 'test1234' });
-    http.expectOne('/api/auth/register').flush(
-      { status: 409, title: 'Conflict', detail: "Ein Benutzer mit dem Namen 'Max' existiert bereits." },
-      { status: 409, statusText: 'Conflict' },
-    );
+    http
+      .expectOne('/api/auth/register')
+      .flush(
+        {
+          status: 409,
+          title: 'Conflict',
+          detail: "Ein Benutzer mit dem Namen 'Max' existiert bereits.",
+        },
+        { status: 409, statusText: 'Conflict' },
+      );
     await settle();
 
     expect(text()).toContain('existiert bereits');
@@ -98,7 +106,10 @@ describe('account pages', () => {
   });
 
   it('registration needs a password of at least eight characters', async () => {
-    const component = (await harness.navigateByUrl('/register')) as unknown as { form: FormGroup; submit(): void };
+    const component = (await harness.navigateByUrl('/register')) as unknown as {
+      form: FormGroup;
+      submit(): void;
+    };
     component.form.patchValue({ username: 'Max', password: '1234567' });
     component.submit();
 
@@ -117,7 +128,11 @@ describe('account pages', () => {
     harness.detectChanges();
 
     expect(text()).toContain('Das Passwort muss mindestens 8 Zeichen lang sein.');
-    expect((harness.routeNativeElement as HTMLElement).querySelector<HTMLButtonElement>('button[type="submit"]')!.disabled).toBe(true);
+    expect(
+      (harness.routeNativeElement as HTMLElement).querySelector<HTMLButtonElement>(
+        'button[type="submit"]',
+      )!.disabled,
+    ).toBe(true);
 
     component.form.controls['password'].setValue('12345678');
     harness.detectChanges();
@@ -132,11 +147,16 @@ describe('account pages', () => {
     harness.detectChanges();
     await settle();
 
-    expect((harness.routeNativeElement as HTMLElement).textContent).toContain('höchstens 72 Zeichen');
+    expect((harness.routeNativeElement as HTMLElement).textContent).toContain(
+      'höchstens 72 Zeichen',
+    );
   });
 
   it('registration accepts a password of exactly eight characters', async () => {
-    const component = (await harness.navigateByUrl('/register')) as unknown as { form: FormGroup; submit(): void };
+    const component = (await harness.navigateByUrl('/register')) as unknown as {
+      form: FormGroup;
+      submit(): void;
+    };
     component.form.patchValue({ username: 'Max', password: '12345678' });
     component.submit();
 
@@ -148,7 +168,10 @@ describe('account pages', () => {
   });
 
   it('registration refuses a password the backend cannot hash', async () => {
-    const component = (await harness.navigateByUrl('/register')) as unknown as { form: FormGroup; submit(): void };
+    const component = (await harness.navigateByUrl('/register')) as unknown as {
+      form: FormGroup;
+      submit(): void;
+    };
     component.form.patchValue({ username: 'Max', password: 'a'.repeat(73) });
     component.submit();
 
@@ -156,13 +179,22 @@ describe('account pages', () => {
   });
 
   it('registration shows the password rule of the backend', async () => {
-    const component = (await harness.navigateByUrl('/register')) as unknown as { form: FormGroup; submit(): void };
+    const component = (await harness.navigateByUrl('/register')) as unknown as {
+      form: FormGroup;
+      submit(): void;
+    };
     component.form.patchValue({ username: 'Max', password: 'abcdefgh' });
     component.submit();
-    http.expectOne('/api/auth/register').flush(
-      { status: 409, title: 'Conflict', detail: 'Das Passwort muss mindestens 8 Zeichen lang sein.' },
-      { status: 409, statusText: 'Conflict' },
-    );
+    http
+      .expectOne('/api/auth/register')
+      .flush(
+        {
+          status: 409,
+          title: 'Conflict',
+          detail: 'Das Passwort muss mindestens 8 Zeichen lang sein.',
+        },
+        { status: 409, statusText: 'Conflict' },
+      );
     await settle();
 
     expect(text()).toContain('mindestens 8 Zeichen');
@@ -171,14 +203,24 @@ describe('account pages', () => {
   it('login shows the message when too many attempts were made', async () => {
     const component = await harness.navigateByUrl('/login');
     fillAndSubmit(component, { username: 'Max', password: 'falsch123' });
-    http.expectOne('/api/auth/login').flush(
-      { status: 429, title: 'Too Many Requests', detail: 'Zu viele Versuche. Bitte versuche es in 42 Sekunden erneut.' },
-      { status: 429, statusText: 'Too Many Requests' },
-    );
+    http
+      .expectOne('/api/auth/login')
+      .flush(
+        {
+          status: 429,
+          title: 'Too Many Requests',
+          detail: 'Zu viele Versuche. Bitte versuche es in 42 Sekunden erneut.',
+        },
+        { status: 429, statusText: 'Too Many Requests' },
+      );
     await settle();
 
     expect(text()).toContain('Zu viele Versuche. Bitte versuche es in 42 Sekunden erneut.');
-    expect((harness.routeNativeElement as HTMLElement).querySelector<HTMLButtonElement>('button[type="submit"]')!.disabled).toBe(false);
+    expect(
+      (harness.routeNativeElement as HTMLElement).querySelector<HTMLButtonElement>(
+        'button[type="submit"]',
+      )!.disabled,
+    ).toBe(false);
   });
 
   // --- Profil ---
@@ -205,9 +247,13 @@ describe('account pages', () => {
     await openProfile();
     vi.spyOn(window, 'confirm').mockReturnValue(true);
 
-    (harness.routeNativeElement as HTMLElement).querySelector<HTMLButtonElement>('.btn-danger')!.click();
+    (harness.routeNativeElement as HTMLElement)
+      .querySelector<HTMLButtonElement>('.btn-danger')!
+      .click();
     // Das Backend beendet die Session beim Löschen selbst; ein POST /api/auth/logout hätte kein CSRF-Token mehr
-    http.expectOne({ method: 'DELETE', url: '/api/auth/me' }).flush(null, { status: 204, statusText: 'No Content' });
+    http
+      .expectOne({ method: 'DELETE', url: '/api/auth/me' })
+      .flush(null, { status: 204, statusText: 'No Content' });
     await settle();
 
     expect(TestBed.inject(AuthApi).currentUser()).toBeNull();
@@ -219,11 +265,19 @@ describe('account pages', () => {
     await openProfile();
     vi.spyOn(window, 'confirm').mockReturnValue(true);
 
-    (harness.routeNativeElement as HTMLElement).querySelector<HTMLButtonElement>('.btn-danger')!.click();
-    http.expectOne({ method: 'DELETE', url: '/api/auth/me' }).flush(
-      { status: 409, title: 'Conflict', detail: "In der Gruppe 'Kumpels' bist du der letzte Admin." },
-      { status: 409, statusText: 'Conflict' },
-    );
+    (harness.routeNativeElement as HTMLElement)
+      .querySelector<HTMLButtonElement>('.btn-danger')!
+      .click();
+    http
+      .expectOne({ method: 'DELETE', url: '/api/auth/me' })
+      .flush(
+        {
+          status: 409,
+          title: 'Conflict',
+          detail: "In der Gruppe 'Kumpels' bist du der letzte Admin.",
+        },
+        { status: 409, statusText: 'Conflict' },
+      );
     await settle();
 
     expect(TestBed.inject(AuthApi).currentUser()?.username).toBe('Max');
@@ -235,7 +289,9 @@ describe('account pages', () => {
     await openProfile();
     vi.spyOn(window, 'confirm').mockReturnValue(false);
 
-    (harness.routeNativeElement as HTMLElement).querySelector<HTMLButtonElement>('.btn-danger')!.click();
+    (harness.routeNativeElement as HTMLElement)
+      .querySelector<HTMLButtonElement>('.btn-danger')!
+      .click();
 
     http.expectNone('/api/auth/me');
     expect(TestBed.inject(AuthApi).currentUser()?.username).toBe('Max');
@@ -244,7 +300,9 @@ describe('account pages', () => {
   it('logout leads back to the start page', async () => {
     await openProfile();
 
-    (harness.routeNativeElement as HTMLElement).querySelector<HTMLButtonElement>('.btn-primary')!.click();
+    (harness.routeNativeElement as HTMLElement)
+      .querySelector<HTMLButtonElement>('.btn-primary')!
+      .click();
     http.expectOne({ method: 'POST', url: '/api/auth/logout' }).flush(null);
     await settle();
 

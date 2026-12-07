@@ -8,8 +8,9 @@ import { hasPlaceholders } from '../../shared/operator';
   template: `
     @if (draft) {
       <p class="draft-banner">
-        <strong>Entwurf:</strong> Diese Seite enthält noch Platzhalter (gelb markiert). Sie müssen in
-        <code>frontend/src/app/shared/operator.ts</code> ersetzt werden, bevor die Seite öffentlich ist.
+        <strong>Entwurf:</strong> Diese Seite enthält noch Platzhalter (gelb markiert). Sie müssen
+        in <code>frontend/src/app/shared/operator.ts</code> ersetzt werden, bevor die Seite
+        öffentlich ist.
       </p>
     }
   `,
