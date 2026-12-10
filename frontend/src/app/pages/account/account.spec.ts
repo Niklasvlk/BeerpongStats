@@ -89,16 +89,14 @@ describe('account pages', () => {
   it('registration shows the reason when the name is taken', async () => {
     const component = await harness.navigateByUrl('/register');
     fillAndSubmit(component, { username: 'Max', password: 'test1234' });
-    http
-      .expectOne('/api/auth/register')
-      .flush(
-        {
-          status: 409,
-          title: 'Conflict',
-          detail: "Ein Benutzer mit dem Namen 'Max' existiert bereits.",
-        },
-        { status: 409, statusText: 'Conflict' },
-      );
+    http.expectOne('/api/auth/register').flush(
+      {
+        status: 409,
+        title: 'Conflict',
+        detail: "Ein Benutzer mit dem Namen 'Max' existiert bereits.",
+      },
+      { status: 409, statusText: 'Conflict' },
+    );
     await settle();
 
     expect(text()).toContain('existiert bereits');
@@ -185,16 +183,14 @@ describe('account pages', () => {
     };
     component.form.patchValue({ username: 'Max', password: 'abcdefgh' });
     component.submit();
-    http
-      .expectOne('/api/auth/register')
-      .flush(
-        {
-          status: 409,
-          title: 'Conflict',
-          detail: 'Das Passwort muss mindestens 8 Zeichen lang sein.',
-        },
-        { status: 409, statusText: 'Conflict' },
-      );
+    http.expectOne('/api/auth/register').flush(
+      {
+        status: 409,
+        title: 'Conflict',
+        detail: 'Das Passwort muss mindestens 8 Zeichen lang sein.',
+      },
+      { status: 409, statusText: 'Conflict' },
+    );
     await settle();
 
     expect(text()).toContain('mindestens 8 Zeichen');
@@ -203,16 +199,14 @@ describe('account pages', () => {
   it('login shows the message when too many attempts were made', async () => {
     const component = await harness.navigateByUrl('/login');
     fillAndSubmit(component, { username: 'Max', password: 'falsch123' });
-    http
-      .expectOne('/api/auth/login')
-      .flush(
-        {
-          status: 429,
-          title: 'Too Many Requests',
-          detail: 'Zu viele Versuche. Bitte versuche es in 42 Sekunden erneut.',
-        },
-        { status: 429, statusText: 'Too Many Requests' },
-      );
+    http.expectOne('/api/auth/login').flush(
+      {
+        status: 429,
+        title: 'Too Many Requests',
+        detail: 'Zu viele Versuche. Bitte versuche es in 42 Sekunden erneut.',
+      },
+      { status: 429, statusText: 'Too Many Requests' },
+    );
     await settle();
 
     expect(text()).toContain('Zu viele Versuche. Bitte versuche es in 42 Sekunden erneut.');
@@ -268,16 +262,14 @@ describe('account pages', () => {
     (harness.routeNativeElement as HTMLElement)
       .querySelector<HTMLButtonElement>('.btn-danger')!
       .click();
-    http
-      .expectOne({ method: 'DELETE', url: '/api/auth/me' })
-      .flush(
-        {
-          status: 409,
-          title: 'Conflict',
-          detail: "In der Gruppe 'Kumpels' bist du der letzte Admin.",
-        },
-        { status: 409, statusText: 'Conflict' },
-      );
+    http.expectOne({ method: 'DELETE', url: '/api/auth/me' }).flush(
+      {
+        status: 409,
+        title: 'Conflict',
+        detail: "In der Gruppe 'Kumpels' bist du der letzte Admin.",
+      },
+      { status: 409, statusText: 'Conflict' },
+    );
     await settle();
 
     expect(TestBed.inject(AuthApi).currentUser()?.username).toBe('Max');

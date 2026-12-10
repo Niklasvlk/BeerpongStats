@@ -55,16 +55,14 @@ describe('group list', () => {
 
     component.form.patchValue({ name: 'Eins zu viel' });
     component.submit();
-    http
-      .expectOne({ method: 'POST', url: '/api/groups' })
-      .flush(
-        {
-          status: 409,
-          title: 'Conflict',
-          detail: 'Du kannst höchstens in 20 Gruppen Mitglied sein.',
-        },
-        { status: 409, statusText: 'Conflict' },
-      );
+    http.expectOne({ method: 'POST', url: '/api/groups' }).flush(
+      {
+        status: 409,
+        title: 'Conflict',
+        detail: 'Du kannst höchstens in 20 Gruppen Mitglied sein.',
+      },
+      { status: 409, statusText: 'Conflict' },
+    );
     await settle();
 
     expect(text()).toContain('höchstens in 20 Gruppen');

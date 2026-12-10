@@ -478,17 +478,15 @@ describe('group settings', () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true);
 
     click('Gruppe verlassen');
-    http
-      .expectOne('/api/groups/7/members/me')
-      .flush(
-        {
-          status: 409,
-          title: 'Conflict',
-          detail:
-            "In der Gruppe 'Kumpels' bist du der letzte Admin. Mache zuerst jemand anderen zum Admin.",
-        },
-        { status: 409, statusText: 'Conflict' },
-      );
+    http.expectOne('/api/groups/7/members/me').flush(
+      {
+        status: 409,
+        title: 'Conflict',
+        detail:
+          "In der Gruppe 'Kumpels' bist du der letzte Admin. Mache zuerst jemand anderen zum Admin.",
+      },
+      { status: 409, statusText: 'Conflict' },
+    );
     await settle();
 
     expect(text()).toContain('der letzte Admin');
