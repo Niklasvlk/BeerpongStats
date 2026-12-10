@@ -6,6 +6,9 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -14,6 +17,7 @@ jobs:
   backend:
     name: Backend (Gradle)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: backend
@@ -26,10 +30,18 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       - name: Build & Test
         run: ./gradlew build --no-daemon
+      - name: Testbericht hochladen
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: backend-test-report
+          path: backend/build/reports/tests/test/
+          retention-days: 7
 
   frontend:
     name: Frontend (Angular)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: frontend
@@ -48,3 +60,13 @@ jobs:
         run: npm run build
       - name: Test
         run: npm test -- --watch=false
+
+  docker:
+    name: Docker Build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Image bauen
+        run: docker build -t beerpongstats:ci .
