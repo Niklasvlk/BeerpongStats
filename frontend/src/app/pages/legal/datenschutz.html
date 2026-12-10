@@ -5,10 +5,9 @@
   <h3>1. Wer ist verantwortlich?</h3>
   <p>
     Verantwortlich für die Verarbeitung deiner Daten auf dieser Seite ist
-    <span [class.placeholder]="isPlaceholder(operator.name)">{{ operator.name }}</span
-    >, <span [class.placeholder]="isPlaceholder(operator.street)">{{ operator.street }}</span
-    >, <span [class.placeholder]="isPlaceholder(operator.city)">{{ operator.city }}</span
-    >, E-Mail:
+    <span [class.placeholder]="isPlaceholder(operator.name)">{{ operator.name }}</span>,
+    <span [class.placeholder]="isPlaceholder(operator.street)">{{ operator.street }}</span>,
+    <span [class.placeholder]="isPlaceholder(operator.city)">{{ operator.city }}</span>, E-Mail:
     <span [class.placeholder]="isPlaceholder(operator.email)">{{ operator.email }}</span>
     (siehe auch das <a routerLink="/impressum">Impressum</a>).
   </p>
@@ -52,19 +51,17 @@
   <h4>Zugriffsdaten beim Hoster</h4>
   <p>
     Die Seite läuft bei
-    <span [class.placeholder]="isPlaceholder(operator.hosting)">{{ operator.hosting }}</span
-    >,
+    <span [class.placeholder]="isPlaceholder(operator.hosting)">{{ operator.hosting }}</span>,
     <span [class.placeholder]="isPlaceholder(operator.hostingAddress)">{{
       operator.hostingAddress
     }}</span>
     (Serverstandort:
     <span [class.placeholder]="isPlaceholder(operator.hostingRegion)">{{
       operator.hostingRegion
-    }}</span
-    >). Beim Aufruf verarbeitet der Hoster technisch bedingt Zugriffsdaten wie deine IP-Adresse, den
-    Zeitpunkt und die aufgerufene Adresse in Server-Protokollen. Das ist nötig, um die Seite
-    auszuliefern und sicher zu betreiben (Art. 6 Abs. 1 lit. f DSGVO). Mit dem Hoster besteht ein
-    Vertrag zur Auftragsverarbeitung.
+    }}</span>). Beim Aufruf verarbeitet der Hoster technisch bedingt Zugriffsdaten wie deine
+    IP-Adresse, den Zeitpunkt und die aufgerufene Adresse in Server-Protokollen. Das ist nötig, um
+    die Seite auszuliefern und sicher zu betreiben (Art. 6 Abs. 1 lit. f DSGVO). Mit dem Hoster
+    besteht ein Vertrag zur Auftragsverarbeitung.
   </p>
 
   <h4>Schutz vor Missbrauch</h4>
@@ -115,9 +112,9 @@
     Du hast das Recht auf Auskunft über deine Daten, auf Berichtigung, Löschung und Einschränkung
     der Verarbeitung, auf Datenübertragbarkeit und auf Widerspruch gegen die Verarbeitung (Art. 15
     bis 21 DSGVO). Schreib dazu an
-    <span [class.placeholder]="isPlaceholder(operator.email)">{{ operator.email }}</span
-    >. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, in Deutschland bei
-    der Behörde deines Bundeslandes.
+    <span [class.placeholder]="isPlaceholder(operator.email)">{{ operator.email }}</span>. Außerdem
+    kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, in Deutschland bei der Behörde
+    deines Bundeslandes.
   </p>
 
   <p class="muted">
