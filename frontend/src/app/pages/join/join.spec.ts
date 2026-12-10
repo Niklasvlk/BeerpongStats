@@ -125,16 +125,14 @@ describe('join page', () => {
     const component = await open();
 
     component.join();
-    http
-      .expectOne(`/api/invitations/${TOKEN}/accept`)
-      .flush(
-        {
-          status: 409,
-          title: 'Conflict',
-          detail: "Der Name 'Max' ist in dieser Gruppe schon vergeben. Wähle einen anderen.",
-        },
-        { status: 409, statusText: 'Conflict' },
-      );
+    http.expectOne(`/api/invitations/${TOKEN}/accept`).flush(
+      {
+        status: 409,
+        title: 'Conflict',
+        detail: "Der Name 'Max' ist in dieser Gruppe schon vergeben. Wähle einen anderen.",
+      },
+      { status: 409, statusText: 'Conflict' },
+    );
     await settle();
 
     expect(text()).toContain('schon vergeben');
