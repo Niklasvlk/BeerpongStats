@@ -60,13 +60,3 @@ jobs:
         run: npm run build
       - name: Test
         run: npm test -- --watch=false
-
-  docker:
-    name: Docker Build
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v7
-      - name: Image bauen
-        run: docker build -t beerpongstats:ci .

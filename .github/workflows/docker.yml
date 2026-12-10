@@ -1,0 +1,36 @@
+name: Docker
+
+# Läuft in PRs nur, wenn sich etwas ändert, das den Image-Build betrifft, und nach jedem Merge auf main.
+# Kein Required Check: Bei PRs ohne passende Änderungen startet dieser Workflow gar nicht.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - .github/workflows/docker.yml
+      - frontend/package.json
+      - frontend/package-lock.json
+      - frontend/angular.json
+      - backend/build.gradle.kts
+      - backend/settings.gradle.kts
+      - backend/gradle/**
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docker:
+    name: Docker Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Image bauen
+        run: docker build -t beerpongstats:ci .
