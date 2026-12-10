@@ -32,5 +32,12 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
       - name: Image bauen
-        run: docker build -t beerpongstats:ci .
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: false
+          tags: beerpongstats:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
