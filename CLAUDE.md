@@ -40,6 +40,8 @@ docker compose up -d db               # lokale Postgres für bootRun
   (`ProblemDetail`). Das Feld `detail` sieht der Nutzer direkt.
 - **Frontend:** Standalone-Komponenten und Signals, ein API-Service pro Bereich in `src/app/api/`, Format mit Prettier.
 - **Commits:** Conventional Commits, z. B. `feat(backend): ...`, `fix(frontend): ...`, `ci: ...`, `docs: ...`.
-  Branches: `feature/`, `fix/`, `refactor/`, `chore/`, `ci/`, `docs/`.
+  Branches: `feature/`, `fix/`, `refactor/`, `chore/`, `ci/`, `docs/`. Das Präfix bestimmt das Label des PRs
+  (`.github/labeler.yml`).
+- **Pull Requests:** Beschreibung nach `.github/pull_request_template.md` ausfüllen, zutreffende Checkboxen abhaken.
 - **Doku pflegen:** Ändert sich etwas aus `docs/architecture.md` oder `docs/deployment.md`, im selben PR anpassen.
   Neue grundlegende Entscheidung → neues ADR nach `docs/adr/template.md`.
