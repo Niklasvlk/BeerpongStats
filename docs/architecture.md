@@ -35,6 +35,7 @@ Der Code ist nach fachlichen Bereichen geschnitten, nicht nach technischen Schic
 | `invitation` | Einladungslinks: erzeugen, Vorschau, annehmen, widerrufen |
 | `match` | Matches eintragen und abfragen, Statistiken der Spieler fortschreiben |
 | `platform` | Technischer Querschnitt ohne Fachlichkeit: Security-Kette, CSRF, Rate Limiting, SPA-Auslieferung |
+| `devdata` | Testdaten für die lokale Entwicklung, nur mit Profil `dev` aktiv (siehe README). Nutzt alle Bereiche, wird von keinem genutzt |
 
 Im Root-Paket liegen nur `BeerpongStatsApplication` und `ApiExceptionHandler`, die alle Bereiche kennen dürfen.
 

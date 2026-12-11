@@ -35,6 +35,27 @@ SPRING_DATASOURCE_PASSWORD=beerpong123 \
 ./gradlew bootRun
 ```
 
+### Testdaten
+
+Mit dem Profil `dev` legt das Backend beim Start in einer **leeren** Datenbank Testdaten an (gibt es schon einen
+Account, passiert nichts):
+
+- 8 Accounts, alle mit dem Passwort `beerpong123`
+- Gruppe „WG Kickers“: `anna` (Admin), `ben`, `clara`, `david`
+- Gruppe „Stammtisch“: `emma` (Admin), `felix`, `greta`, `hannes`
+- je ein 2v2-Match pro Gruppe
+
+```bash
+cd backend
+SPRING_PROFILES_ACTIVE=dev \
+SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/beerpongdb \
+SPRING_DATASOURCE_USERNAME=beerpong \
+SPRING_DATASOURCE_PASSWORD=beerpong123 \
+./gradlew bootRun
+```
+
+Von vorn beginnen: `docker compose down -v` löscht die Datenbank samt Volume, danach `docker compose up -d db`.
+
 Frontend (Dev-Server mit Proxy von `/api` auf `localhost:8080`):
 
 ```bash

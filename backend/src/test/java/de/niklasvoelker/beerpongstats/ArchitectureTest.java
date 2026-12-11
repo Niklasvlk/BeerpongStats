@@ -13,6 +13,8 @@ import static com.tngtech.archunit.library.Architectures.layeredArchitecture;
  * Hält die Richtung zwischen den Kontexten fest: invitation/match -> group -> account -> platform. Damit können auch
  * keine Zyklen zwischen ihnen entstehen. Das Root-Paket (Anwendung und ApiExceptionHandler) darf alle kennen.
  * <p>
+ * {@code devdata} (Testdaten für lokale Entwicklung) sitzt ganz oben: Es darf alle Kontexte nutzen, aber niemand es.
+ * <p>
  * Innerhalb der Kontexte gilt api -> service -> repository -> model. Schichten überspringen ist erlaubt.
  */
 @AnalyzeClasses(packagesOf = BeerpongStatsApplication.class, importOptions = ImportOption.DoNotIncludeTests.class)
@@ -28,17 +30,19 @@ class ArchitectureTest {
             .layer("invitation").definedBy(ROOT + ".invitation..")
             .layer("match").definedBy(ROOT + ".match..")
             .layer("platform").definedBy(ROOT + ".platform..")
-            .whereLayer("invitation").mayNotBeAccessedByAnyLayer()
-            .whereLayer("match").mayNotBeAccessedByAnyLayer()
-            .whereLayer("group").mayOnlyBeAccessedByLayers("invitation", "match")
-            .whereLayer("account").mayOnlyBeAccessedByLayers("group", "invitation", "match")
-            .whereLayer("platform").mayOnlyBeAccessedByLayers("account", "group", "invitation", "match");
+            .layer("devdata").definedBy(ROOT + ".devdata..")
+            .whereLayer("devdata").mayNotBeAccessedByAnyLayer()
+            .whereLayer("invitation").mayOnlyBeAccessedByLayers("devdata")
+            .whereLayer("match").mayOnlyBeAccessedByLayers("devdata")
+            .whereLayer("group").mayOnlyBeAccessedByLayers("invitation", "match", "devdata")
+            .whereLayer("account").mayOnlyBeAccessedByLayers("group", "invitation", "match", "devdata")
+            .whereLayer("platform").mayOnlyBeAccessedByLayers("account", "group", "invitation", "match", "devdata");
 
     // Ein neues Paket muss oben eingeordnet werden, sonst wäre es von der Regel ausgenommen
     @ArchTest
     static final ArchRule everyClassBelongsToAKnownPackage = classes()
             .should().resideInAnyPackage(ROOT, ROOT + ".account..", ROOT + ".group..", ROOT + ".invitation..",
-                    ROOT + ".match..", ROOT + ".platform..");
+                    ROOT + ".match..", ROOT + ".platform..", ROOT + ".devdata..");
 
     @ArchTest
     static final ArchRule onlyTheApiLayerKnowsTheApi = noClasses()
