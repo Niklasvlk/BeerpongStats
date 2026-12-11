@@ -5,6 +5,15 @@ Statistik-App für Beerpong: Spieler, Matches und ein Leaderboard.
 - **Backend:** Spring Boot 4 (Java 21), PostgreSQL, REST-API unter `/api` (`backend/`)
 - **Frontend:** Angular (`frontend/`), wird in Produktion vom Backend mit ausgeliefert
 
+## Dokumentation
+
+| Dokument | Inhalt |
+|---|---|
+| [docs/architecture.md](docs/architecture.md) | Aufbau von Backend und Frontend, Security, Datenmodell, Tests |
+| [docs/adr/](docs/adr/) | Entscheidungen mit Begründung (Architecture Decision Records) |
+| [docs/deployment.md](docs/deployment.md) | Build, Umgebungsvariablen, Migrationen, Betrieb, Checkliste vor dem Livegang |
+| [CLAUDE.md](CLAUDE.md) | Kurzanleitung für Claude Code: Befehle, Konventionen, Stolperfallen |
+
 ## Produktion / alles in Docker
 
 ```bash
@@ -59,20 +68,12 @@ Hinter einem Proxy (z. B. Render) zählt es nach der Adresse aus `X-Forwarded-Fo
 `server.forward-headers-strategy=native` gesetzt sein (ist es). Passwörter müssen mindestens 8 Zeichen lang sein
 (höchstens 72 Bytes, mehr verarbeitet BCrypt nicht).
 
-## Vor dem Öffnen für Fremde
-
-- **Impressum und Datenschutzerklärung:** Die Seiten `/impressum` und `/datenschutz` sind als Entwurf vorbereitet. Name,
-  Anschrift, E-Mail, Hosting-Anbieter und Datum stehen an **einer** Stelle: `frontend/src/app/shared/operator.ts`. Solange
-  dort noch Platzhalter in eckigen Klammern stehen, zeigen beide Seiten einen Entwurfs-Hinweis und markieren die offenen
-  Stellen gelb; beides verschwindet von selbst, sobald alles ausgefüllt ist. Der Text beschreibt, was die App tatsächlich
-  speichert und setzt, ist aber keine Rechtsberatung. Wird später ein Passwort-Reset mit E-Mail eingebaut, muss er
-  ergänzt werden.
-- **Schrift:** Inter wird mit der App ausgeliefert (`@fontsource/inter`). Es werden keine Inhalte von fremden Servern
-  geladen, damit keine IP-Adressen an Dritte gehen.
-
 ## Tests
 
 ```bash
 cd backend && ./gradlew test
 cd frontend && npm test
 ```
+
+Die Integrationstests im Backend nutzen Testcontainers und brauchen ein laufendes Docker. Ohne Docker werden sie
+übersprungen, der Build bleibt trotzdem grün.
