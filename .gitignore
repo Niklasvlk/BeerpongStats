@@ -40,3 +40,6 @@ out/
 
 # Windows
 Thumbs.db
+
+# Persönliche Claude-Code-Einstellungen
+.claude/settings.local.json

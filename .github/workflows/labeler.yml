@@ -1,8 +1,11 @@
 name: Labeler
 
+# pull_request statt pull_request_target: GitHub sperrt pull_request_target in öffentlichen Repos standardmäßig.
+# PRs aus Forks bekommen damit nur ein lesendes Token und kein Label; PRs von Branches dieses Repos schon.
+# synchronize holt ein fehlendes Label beim nächsten Push nach.
 on:
-  pull_request_target:
-    types: [opened, reopened]
+  pull_request:
+    types: [opened, reopened, synchronize]
 
 permissions:
   contents: read
