@@ -1,4 +1,4 @@
-enhancement:
+feature:
   - head-branch: ['^feature/']
 
 bug:
